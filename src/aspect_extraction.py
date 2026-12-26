@@ -3,7 +3,14 @@
 import logging
 import os
 
-DEFAULT_MODEL_ID = "distilbert/distilbert-base-uncased"  # TODO: replace with trained HF Hub ID or local path
+try:
+    from dotenv import load_dotenv
+
+    load_dotenv()
+except ImportError:
+    pass
+
+DEFAULT_MODEL_ID = "rakesh5/aspectiq-ate-distilbert"
 MAX_LENGTH = 256
 LABEL2ID = {"O": 0, "B-ASP": 1, "I-ASP": 2}
 ID2LABEL = {v: k for k, v in LABEL2ID.items()}
@@ -238,6 +245,7 @@ if __name__ == "__main__":
         "   ",
     ]
     tokenizer, model, id2label = load_ate_model()
+    print(f"Loaded model ID: {_loaded_model_id}")
     print(f"Loaded id2label: {id2label}")
     print(f"Device: {model.device}")
     print("=" * 60)
