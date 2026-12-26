@@ -13,3 +13,6 @@ __pycache__/
 
 # Editor settings
 .vscode/
+
+# Experimental ATE data - keep local
+dataset/experimental/

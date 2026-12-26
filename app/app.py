@@ -5,6 +5,7 @@ import plotly.express as px
 import sys
 from pathlib import Path
 
+
 # --------------------------------------------------
 # IMPORT INTEGRATION FUNCTION
 # --------------------------------------------------
@@ -22,7 +23,8 @@ from src.integration import analyze_review
 st.set_page_config(
     page_title="AspectIQ | ABSA Dashboard",
     page_icon="🧠",
-    layout="wide"
+    layout="wide",
+    initial_sidebar_state="expanded"
 )
 
 
@@ -30,8 +32,22 @@ st.set_page_config(
 # SIDEBAR NAVIGATION
 # --------------------------------------------------
 
-st.sidebar.title("🧠 AspectIQ")
-st.sidebar.caption("Aspect-Based Sentiment Analysis")
+st.sidebar.markdown(
+    """
+    <div style="text-align:center; padding:15px 5px 20px 5px;">
+        <div style="font-size:42px;">🧠</div>
+        <h1 style="margin:0; color:#4F8BF9;">AspectIQ</h1>
+        <p style="font-size:12px; color:gray;">
+            Aspect-Based Sentiment Analysis
+        </p>
+        <p style="font-size:11px; color:gray;">
+            AI-Powered Review Intelligence
+        </p>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+
 st.sidebar.divider()
 
 page = st.sidebar.radio(
@@ -54,12 +70,15 @@ st.sidebar.caption("AI-powered customer opinion analysis")
 
 if page == "Dashboard":
 
-    st.title("🧠 AspectIQ")
-    st.subheader("Welcome to AspectIQ Dashboard")
+    st.title("Welcome to AspectIQ 👋")
 
-    st.write(
-        "Analyze customer opinions at an individual aspect level "
-        "using Artificial Intelligence."
+    st.markdown(
+        """
+        ### Understand customer opinions, one aspect at a time.
+
+        AspectIQ uses AI-powered Aspect-Based Sentiment Analysis
+        to identify product aspects and understand customer sentiment.
+        """
     )
 
     st.divider()
@@ -68,14 +87,69 @@ if page == "Dashboard":
 
     col1, col2, col3 = st.columns(3)
 
-    col1.metric("Analysis Type", "ABSA")
-    col2.metric("Core Components", "ATE + ASC")
-    col3.metric("Platform", "AI Dashboard")
+    with col1:
+        st.metric(
+            label="Analysis Type",
+            value="ABSA",
+            help="Aspect-Based Sentiment Analysis"
+        )
+
+    with col2:
+        st.metric(
+            label="Core Components",
+            value="ATE + ASC",
+            help="Aspect Term Extraction and Aspect Sentiment Classification"
+        )
+
+    with col3:
+        st.metric(
+            label="Platform",
+            value="Streamlit",
+            help="Interactive AI-powered dashboard"
+        )
 
     st.info(
         "AspectIQ identifies different aspects mentioned in a review "
         "and determines the sentiment expressed towards each aspect."
     )
+
+    st.divider()
+
+    st.subheader("What can you do with AspectIQ?")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.markdown("### 🔍 Individual Review Analysis")
+        st.write(
+            "Analyze a single customer review and identify "
+            "the sentiment associated with each aspect."
+        )
+
+    with col2:
+        st.markdown("### 📂 Bulk Review Analysis")
+        st.write(
+            "Upload a CSV file containing multiple reviews "
+            "and analyze customer opinions in bulk."
+        )
+
+    st.divider()
+
+    st.subheader("How AspectIQ Works")
+
+    step1, step2, step3, step4 = st.columns(4)
+
+    with step1:
+        st.info("📝 **Input**\n\nCustomer review")
+
+    with step2:
+        st.info("🔍 **ATE**\n\nExtract aspects")
+
+    with step3:
+        st.info("🧠 **ASC**\n\nClassify sentiment")
+
+    with step4:
+        st.info("📊 **Output**\n\nAspect-wise results")
 
 
 # --------------------------------------------------
@@ -112,7 +186,9 @@ elif page == "Review Analysis":
 
             try:
 
-                predictions = analyze_review(review)
+                with st.spinner("Analyzing your review..."):
+
+                    predictions = analyze_review(review)
 
                 if not predictions:
 
@@ -122,13 +198,11 @@ elif page == "Review Analysis":
 
                     results = pd.DataFrame(predictions)
 
-                    # Standardize column names
                     results.columns = [
                         str(col).lower().strip()
                         for col in results.columns
                     ]
 
-                    # Check required columns
                     required_columns = {
                         "aspect",
                         "sentiment"
@@ -153,8 +227,6 @@ elif page == "Review Analysis":
                             hide_index=True
                         )
 
-                        # Sentiment distribution
-
                         st.subheader("Sentiment Distribution")
 
                         sentiment_count = (
@@ -175,10 +247,13 @@ elif page == "Review Analysis":
                             title="Sentiment Breakdown",
                             hole=0.4
                         )
-
+                        fig.update_layout(
+                            width=700,
+                            height=600
+                        )
                         st.plotly_chart(
                             fig,
-                            use_container_width=True
+                            use_container_width=False
                         )
 
             except Exception as e:
@@ -191,7 +266,6 @@ elif page == "Review Analysis":
 # --------------------------------------------------
 # 3. BULK REVIEW ANALYSIS
 # --------------------------------------------------
-
 
 elif page == "Bulk Review Analysis":
 
@@ -221,6 +295,10 @@ elif page == "Bulk Review Analysis":
                     "CSV must contain a column named 'review'."
                 )
 
+            elif df.empty:
+
+                st.warning("The uploaded CSV is empty.")
+
             else:
 
                 st.success("CSV uploaded successfully!")
@@ -235,12 +313,16 @@ elif page == "Bulk Review Analysis":
 
                 st.write(f"Total reviews: **{len(df)}**")
 
-                if st.button("Analyze All Reviews", type="primary"):
-                    
+                if st.button(
+                    "Analyze All Reviews",
+                    type="primary"
+                ):
 
                     bulk_results = []
 
                     progress = st.progress(0)
+
+                    status = st.empty()
 
                     for index, row in df.iterrows():
 
@@ -249,8 +331,6 @@ elif page == "Bulk Review Analysis":
                         if review_text.strip():
 
                             predictions = analyze_review(review_text)
-                             
-                        
 
                             for prediction in predictions:
 
@@ -258,15 +338,24 @@ elif page == "Bulk Review Analysis":
                                     "Review": review_text,
                                     "Aspect": prediction["aspect"],
                                     "Sentiment": prediction["sentiment"],
-                                    "Confidence": prediction.get("score", None)
+                                    "Confidence": prediction.get(
+                                        "score",
+                                        None
+                                    )
                                 })
 
                         progress.progress(
                             (index + 1) / len(df)
                         )
 
+                        status.write(
+                            f"Processed {index + 1} of {len(df)} reviews"
+                        )
+
+                    status.empty()
+                    progress.empty()
+
                     if bulk_results:
-                        
 
                         result_df = pd.DataFrame(bulk_results)
 
@@ -334,6 +423,7 @@ elif page == "Bulk Review Analysis":
         st.info(
             "Upload a CSV file to begin bulk review analysis."
         )
+
 
 # --------------------------------------------------
 # 4. ABOUT THE MODEL
@@ -416,31 +506,34 @@ elif page == "About the Model":
 
     st.header("AspectIQ System Architecture")
 
-    st.code("""
-             CUSTOMER REVIEW
-                    |
-                    v
-             INPUT PROCESSING
-                    |
-                    v
-          ASPECT TERM EXTRACTION
-                  (ATE)
-                    |
-                    v
-          ASPECT SENTIMENT
-             CLASSIFICATION
-                  (ASC)
-                    |
-                    v
-             RESULT INTEGRATION
-                    |
-                    v
-          STREAMLIT DASHBOARD
-                    |
-                    v
-         ASPECT-WISE SENTIMENT
-               RESULTS
-    """, language="text")
+    st.code(
+        """
+        CUSTOMER REVIEW
+               |
+               v
+        INPUT PROCESSING
+               |
+               v
+        ASPECT TERM EXTRACTION
+              (ATE)
+               |
+               v
+        ASPECT SENTIMENT
+          CLASSIFICATION
+              (ASC)
+               |
+               v
+        RESULT INTEGRATION
+               |
+               v
+        STREAMLIT DASHBOARD
+               |
+               v
+        ASPECT-WISE SENTIMENT
+             RESULTS
+        """,
+        language="text"
+    )
 
     st.caption(
         "AspectIQ follows a two-stage ABSA architecture "
@@ -453,10 +546,186 @@ elif page == "About the Model":
 
     st.header("Model Evaluation")
 
-    st.info(
-        "Actual model evaluation metrics such as Precision, "
-        "Recall, F1-score and Accuracy will be displayed here "
-        "after integration with the team's trained models."
+    st.write(
+        "Both model components were evaluated using their respective "
+        "official test datasets from SemEval-2014 Restaurant Reviews."
+    )
+
+    # ATE EVALUATION
+
+    st.subheader("ATE – Aspect Term Extraction")
+
+    st.write(
+        "Model: DistilBERT | Task: Exact aspect-span extraction"
+    )
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric("Precision", "81.91%")
+    col2.metric("Recall", "87.04%")
+    col3.metric("F1-score", "84.40%")
+
+    st.caption(
+        "Evaluated on 800 official test sentences using exact "
+        "aspect-span matching."
+    )
+
+    st.divider()
+
+    # ASC EVALUATION
+
+    st.subheader("ASC – Aspect Sentiment Classification")
+
+    st.write(
+        "Task: Classifying aspect sentiment into positive, negative and neutral."
+    )
+
+    col1, col2 = st.columns(2)
+
+    col1.metric("Accuracy", "84.46%")
+    col2.metric("Macro F1-score", "76.91%")
+
+    st.caption(
+        "Evaluated on 1,120 official test examples using gold-standard aspects."
+    )
+
+    # ASC CLASS-WISE PERFORMANCE
+
+    st.subheader("Class-wise Sentiment Performance")
+
+    asc_df = pd.DataFrame({
+        "Sentiment": ["Negative", "Neutral", "Positive"],
+        "F1-score": [80.10, 58.99, 91.65]
+    })
+
+    fig = px.bar(
+        asc_df,
+        x="Sentiment",
+        y="F1-score",
+        text="F1-score",
+        title="ASC – F1-score by Sentiment Class",
+        labels={
+            "F1-score": "F1-score (%)",
+            "Sentiment": "Sentiment Class"
+        }
+    )
+
+    fig.update_traces(
+        texttemplate="%{text:.2f}%",
+        textposition="outside"
+    )
+
+    fig.update_layout(
+        yaxis_range=[0, 100],
+        showlegend=False
+    )
+
+    st.plotly_chart(
+        fig,
+        use_container_width=True
+    )
+
+    st.divider()
+
+    # ASC CONFUSION MATRIX
+
+    st.subheader("ASC – Confusion Matrix")
+
+    confusion_matrix = [
+        [155, 26, 15],
+        [23, 105, 68],
+        [13, 29, 686]
+    ]
+
+    labels = ["Negative", "Neutral", "Positive"]
+
+    fig = px.imshow(
+        confusion_matrix,
+        x=labels,
+        y=labels,
+        text_auto=True,
+        color_continuous_scale="Blues",
+        labels={
+            "x": "Predicted Label",
+            "y": "True Label",
+            "color": "Count"
+        },
+        title="ASC Test Confusion Matrix"
+    )
+
+    st.plotly_chart(
+        fig,
+        use_container_width=True
+    )
+
+    st.caption(
+        "The matrix shows that neutral sentiment is most frequently "
+        "misclassified as positive."
+    )
+
+    st.divider()
+
+    # INTEGRATED PIPELINE EVALUATION
+
+    st.subheader("Integrated ATE + ASC Performance")
+
+    col1, col2 = st.columns(2)
+
+    col1.metric("Sentiment Accuracy", "85.51%")
+    col2.metric("Sentiment Macro F1", "78.15%")
+
+    st.caption(
+        "These end-to-end sentiment metrics are calculated on 973 "
+        "predicted aspects that exactly matched gold-standard aspect spans. "
+        "They are conditional sentiment metrics, not a complete joint ABSA score."
+    )
+
+    st.divider()
+
+    # MODEL PERFORMANCE COMPARISON
+
+    st.subheader("Model Performance Comparison")
+
+    comparison_df = pd.DataFrame({
+        "Model": ["ATE", "ASC"],
+        "F1-score": [84.40, 76.91]
+    })
+
+    fig = px.bar(
+        comparison_df,
+        x="Model",
+        y="F1-score",
+        text="F1-score",
+        title="Individual Model F1-score Comparison",
+        labels={
+            "F1-score": "F1-score (%)",
+            "Model": "Model Component"
+        }
+    )
+
+    fig.update_traces(
+        texttemplate="%{text:.2f}%",
+        textposition="outside"
+    )
+
+    fig.update_layout(
+        yaxis_range=[0, 100],
+        showlegend=False
+    )
+
+    st.plotly_chart(
+        fig,
+        use_container_width=True
+    )
+
+    st.caption(
+        "ATE and ASC perform different tasks and use different "
+        "evaluation setups. This chart is a descriptive comparison, "
+        "not a direct ranking of model quality."
+    )
+
+    st.success(
+        "Official test-set evaluation and integrated pipeline evaluation completed."
     )
 
 

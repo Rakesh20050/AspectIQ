@@ -1,3 +1,6 @@
 streamlit
 pandas
 plotly
+torch
+transformers
+python-dotenv

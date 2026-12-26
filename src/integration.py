@@ -1,25 +1,10 @@
 
-def analyze_review(text):
+from src.absa_pipeline import analyze_review as run_pipeline
+
+
+def analyze_review(text: str) -> list[dict]:
     """
-    Temporary interface for the AspectIQ ABSA pipeline.
-
-    This function will later be replaced or connected
-    to Member 4's actual integrated ATE + ASC pipeline.
+    Dashboard-compatible function.
+    Receives a review and returns aspect-wise sentiment predictions.
     """
-
-    if not text or not text.strip():
-        return []
-
-    # Temporary demonstration output
-    return [
-        {
-            "aspect": "Camera quality",
-            "sentiment": "positive",
-            "score": 0.94
-        },
-        {
-            "aspect": "Battery life",
-            "sentiment": "negative",
-            "score": 0.91
-        }
-    ]
+    return run_pipeline(text)
