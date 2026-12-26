@@ -1,0 +1,14 @@
+{
+  "label2id": {
+    "O": 0,
+    "B-ASP": 1,
+    "I-ASP": 2
+  },
+  "id2label": {
+    "0": "O",
+    "1": "B-ASP",
+    "2": "I-ASP"
+  },
+  "model_name": "distilbert/distilbert-base-uncased",
+  "max_length": 256
+}

@@ -1,0 +1,306 @@
+sentence_id,text,aspects
+1838,I would highly recommend.,[]
+945,"The cafe itself was really nice with comfortable outdoor chairs and tables, but the service could have been better.","[{""term"": ""cafe"", ""polarity"": ""positive"", ""start"": 4, ""end"": 8}, {""term"": ""outdoor chairs"", ""polarity"": ""positive"", ""start"": 49, ""end"": 63}, {""term"": ""tables"", ""polarity"": ""positive"", ""start"": 68, ""end"": 74}, {""term"": ""service"", ""polarity"": ""negative"", ""start"": 84, ""end"": 91}]"
+2053,Overall A oh ya even though there is waiting it is deff worth it,"[{""term"": ""waiting"", ""polarity"": ""negative"", ""start"": 37, ""end"": 44}]"
+1077,"A cheap eat for NYC, but not for dosa.","[{""term"": ""dosa"", ""polarity"": ""negative"", ""start"": 33, ""end"": 37}, {""term"": ""eat"", ""polarity"": ""positive"", ""start"": 8, ""end"": 11}]"
+3211,"After 2 tries by the waiter to take it away (we hadn't even looked at it yet, we had full beers yet to drink), the manager approached and told us they needed the table for people with reservations.","[{""term"": ""waiter"", ""polarity"": ""negative"", ""start"": 21, ""end"": 27}, {""term"": ""beers"", ""polarity"": ""neutral"", ""start"": 90, ""end"": 95}, {""term"": ""manager"", ""polarity"": ""negative"", ""start"": 115, ""end"": 122}, {""term"": ""reservations"", ""polarity"": ""positive"", ""start"": 184, ""end"": 196}]"
+3525,The staff is very attentive and we can almost always get a table.,"[{""term"": ""staff"", ""polarity"": ""positive"", ""start"": 4, ""end"": 9}, {""term"": ""table"", ""polarity"": ""positive"", ""start"": 59, ""end"": 64}]"
+125,I often go there to eat with my family.,[]
+2847,"Complimentary stuff kept coming, and when the waiter saw me opening a gift, I received my dessert on a plate that had Happy Birthday written on it, with a candlevery nice touch, and attentive staff.","[{""term"": ""stuff"", ""polarity"": ""positive"", ""start"": 14, ""end"": 19}, {""term"": ""waiter"", ""polarity"": ""positive"", ""start"": 46, ""end"": 52}, {""term"": ""dessert"", ""polarity"": ""positive"", ""start"": 90, ""end"": 97}, {""term"": ""staff"", ""polarity"": ""positive"", ""start"": 192, ""end"": 197}]"
+3521,Everyone I bring here always loves it.,[]
+692,Every time in New York I make it a point to visit Restaurant Saul on Smith Street.,[]
+2195,The service is not consistently excellent -- just decent.,"[{""term"": ""service"", ""polarity"": ""neutral"", ""start"": 4, ""end"": 11}]"
+741,The tuna and wasabe potatoes are excellent.,"[{""term"": ""tuna"", ""polarity"": ""positive"", ""start"": 4, ""end"": 8}, {""term"": ""wasabe potatoes"", ""polarity"": ""positive"", ""start"": 13, ""end"": 28}]"
+3442,we came here on a crowded saturday night and were seated right away despite being 15 minutes late for our reservation.,"[{""term"": ""reservation"", ""polarity"": ""neutral"", ""start"": 106, ""end"": 117}, {""term"": ""seated"", ""polarity"": ""positive"", ""start"": 50, ""end"": 56}]"
+2983,"Nice atmosphere, the service was very pleasant and the desert was good.","[{""term"": ""atmosphere"", ""polarity"": ""positive"", ""start"": 5, ""end"": 15}, {""term"": ""service"", ""polarity"": ""positive"", ""start"": 21, ""end"": 28}, {""term"": ""desert"", ""polarity"": ""positive"", ""start"": 55, ""end"": 61}]"
+680,It's a much more grown up restaurant compared to the rest of the street.,[]
+3128,They refuse to seat parties of 3 or more on weekends.,[]
+2020,We ended the dinner with a surprisingly light and flaky apple tarte tatin.,"[{""term"": ""apple tarte tatin"", ""polarity"": ""positive"", ""start"": 56, ""end"": 73}, {""term"": ""dinner"", ""polarity"": ""neutral"", ""start"": 13, ""end"": 19}]"
+2855,While the food was good (certainly no Il Mulino) the service was horrendous.,"[{""term"": ""food"", ""polarity"": ""positive"", ""start"": 10, ""end"": 14}, {""term"": ""service"", ""polarity"": ""negative"", ""start"": 53, ""end"": 60}]"
+760,"For asian fusion, there are many places further downtown.",[]
+2794,They should have called it mascarpone with chocolate chips-good but a far cry from what the name implies.,"[{""term"": ""mascarpone with chocolate chip"", ""polarity"": ""conflict"", ""start"": 27, ""end"": 57}]"
+2399,They are served with a free appetizer and the portions are perfect for lunch.,"[{""term"": ""appetizer"", ""polarity"": ""positive"", ""start"": 28, ""end"": 37}, {""term"": ""portions"", ""polarity"": ""positive"", ""start"": 46, ""end"": 54}, {""term"": ""served"", ""polarity"": ""neutral"", ""start"": 9, ""end"": 15}, {""term"": ""lunch"", ""polarity"": ""neutral"", ""start"": 71, ""end"": 76}]"
+747,She lives nearby but had never gone to this establishment thinking that it might be too touristy.,[]
+2024,No apologies during restaurant week.,[]
+61,"This is the perfect spot for meeting friends, having lunch, dinner, pre-theatre or after-theatre drinks!","[{""term"": ""lunch"", ""polarity"": ""positive"", ""start"": 53, ""end"": 58}, {""term"": ""dinner"", ""polarity"": ""positive"", ""start"": 60, ""end"": 66}, {""term"": ""pre-theatre or after-theatre drinks"", ""polarity"": ""positive"", ""start"": 68, ""end"": 103}, {""term"": ""spot"", ""polarity"": ""positive"", ""start"": 20, ""end"": 24}]"
+1517,"For some reason the place was empty when we got in and remained so for the entire evening, I don't understand why but we had a blast and will definately go back the next time we are in the area.",[]
+2636,My girlfiends and I ate at O.G. again last night.,[]
+3687,Took my sister here before attending a show one evening.,[]
+3134,"The people with carts of food don't understand you because they don't speak English, their job is to give you the delicious food you point at.","[{""term"": ""food"", ""polarity"": ""positive"", ""start"": 124, ""end"": 128}, {""term"": ""people with carts of food"", ""polarity"": ""negative"", ""start"": 4, ""end"": 29}]"
+2136,"This was the perfect quiet, relaxing, and delicious accompaniment to our afternoon of theater.",[]
+2369,delicious.,[]
+1300,I went to Amma after a friend recommended it.,[]
+2209,"This place is really trendi but they have forgotten about the most important part of a  restaurant, the food.","[{""term"": ""food"", ""polarity"": ""negative"", ""start"": 104, ""end"": 108}]"
+3285,But they do.,[]
+3149,I had to ask her three times before she finally came back with the dish Ive requested.,"[{""term"": ""dish"", ""polarity"": ""neutral"", ""start"": 67, ""end"": 71}]"
+1710,"Our waiter was fine, the place looks nice in that not-trying-too-hard way, but at those prices, a little more should be expected of your food.","[{""term"": ""waiter"", ""polarity"": ""positive"", ""start"": 4, ""end"": 10}, {""term"": ""place"", ""polarity"": ""positive"", ""start"": 25, ""end"": 30}, {""term"": ""prices"", ""polarity"": ""negative"", ""start"": 88, ""end"": 94}, {""term"": ""food"", ""polarity"": ""negative"", ""start"": 137, ""end"": 141}]"
+611,Simple comfort food and what hot and lage portions.,"[{""term"": ""comfort food"", ""polarity"": ""positive"", ""start"": 7, ""end"": 19}, {""term"": ""portions"", ""polarity"": ""positive"", ""start"": 42, ""end"": 50}]"
+2955,I was so sad to read the bad reviews this place got!,[]
+368,The table next to us asked if he crushed the grapes himself when their long overdue bottle of wine finally arrived.,"[{""term"": ""bottle of wine"", ""polarity"": ""neutral"", ""start"": 84, ""end"": 98}, {""term"": ""grapes"", ""polarity"": ""neutral"", ""start"": 45, ""end"": 51}]"
+1886,The service was ok.,"[{""term"": ""service"", ""polarity"": ""neutral"", ""start"": 4, ""end"": 11}]"
+487,The pickles were great addition.,"[{""term"": ""pickles"", ""polarity"": ""positive"", ""start"": 4, ""end"": 11}]"
+3139,"Where tanks in other Chinatown restaurants display a lurking myriad of sad-looking marine life in their murky waters, the tanks at Ping's are clear as glass with healthy-looking creatures who do not yet know that they will be part of some dim sum lover's brunch.","[{""term"": ""tanks"", ""polarity"": ""negative"", ""start"": 6, ""end"": 11}, {""term"": ""tanks"", ""polarity"": ""positive"", ""start"": 122, ""end"": 127}, {""term"": ""dim sum"", ""polarity"": ""neutral"", ""start"": 239, ""end"": 246}, {""term"": ""brunch"", ""polarity"": ""neutral"", ""start"": 255, ""end"": 261}]"
+1104,"I had their eggs benedict for brunch, which were the worst in my entire life, I tried removing the hollondaise sauce completely that was how failed it was.","[{""term"": ""eggs benedict"", ""polarity"": ""negative"", ""start"": 12, ""end"": 25}, {""term"": ""hollondaise sauce"", ""polarity"": ""negative"", ""start"": 99, ""end"": 116}, {""term"": ""brunch"", ""polarity"": ""neutral"", ""start"": 30, ""end"": 36}]"
+1844,"Everything looks great, the drinks, the decor, the food, even the people.","[{""term"": ""drinks"", ""polarity"": ""positive"", ""start"": 28, ""end"": 34}, {""term"": ""decor"", ""polarity"": ""positive"", ""start"": 40, ""end"": 45}, {""term"": ""food"", ""polarity"": ""positive"", ""start"": 51, ""end"": 55}]"
+185,"Also, specify if you like your food spicy- its rather bland if you don't.","[{""term"": ""food"", ""polarity"": ""neutral"", ""start"": 31, ""end"": 35}]"
+451,"Also, top the meal with a delicious and perfect slice of tiramisu.","[{""term"": ""tiramisu"", ""polarity"": ""positive"", ""start"": 57, ""end"": 65}, {""term"": ""meal"", ""polarity"": ""neutral"", ""start"": 14, ""end"": 18}]"
+3404,it's a perfect place to have a amanzing indian food.,"[{""term"": ""indian food"", ""polarity"": ""positive"", ""start"": 40, ""end"": 51}]"
+1889,I loved it.,[]
+2355,The octopus eaters were floored by the Octopus salad.,"[{""term"": ""Octopus salad"", ""polarity"": ""positive"", ""start"": 39, ""end"": 52}]"
+3192,"The quantity is also very good, you will come out satisfied.","[{""term"": ""quantity"", ""polarity"": ""positive"", ""start"": 4, ""end"": 12}]"
+499,"The Pastrami sandwich was like buttah and with pickles and an icy cold beer to wash it down, it was a pleasurable experience.","[{""term"": ""Pastrami sandwich"", ""polarity"": ""positive"", ""start"": 4, ""end"": 21}, {""term"": ""beer"", ""polarity"": ""positive"", ""start"": 71, ""end"": 75}, {""term"": ""pickles"", ""polarity"": ""positive"", ""start"": 47, ""end"": 54}]"
+2594,"Conveniently located too, being right on Bedford ave.",[]
+3651,Chance is a joke.,[]
+2550,Once they ran out of Gnochi and made it for me from scratch!,"[{""term"": ""Gnochi"", ""polarity"": ""neutral"", ""start"": 21, ""end"": 27}]"
+1660,Stuffing yourself with Japanese food is a rare thing.,"[{""term"": ""Japanese food"", ""polarity"": ""neutral"", ""start"": 23, ""end"": 36}]"
+1139,I had never had Edamame pureed before but I thought it was innovative and tasty (could've used a bit more salt).,"[{""term"": ""Edamame pureed"", ""polarity"": ""positive"", ""start"": 16, ""end"": 30}]"
+2675,Check it out,[]
+2098,Okay service.,"[{""term"": ""service"", ""polarity"": ""neutral"", ""start"": 5, ""end"": 12}]"
+2710,Nice find.,[]
+205,"The waitstaff are all very busy, it's not outstanding service, but I've never been dealt with rudely.","[{""term"": ""waitstaff"", ""polarity"": ""negative"", ""start"": 4, ""end"": 13}, {""term"": ""service"", ""polarity"": ""conflict"", ""start"": 54, ""end"": 61}]"
+1522,Go girls!!!,[]
+151,"However, if you want great food at a great price and don't mind the decor, you can't beat this place.","[{""term"": ""food"", ""polarity"": ""positive"", ""start"": 27, ""end"": 31}, {""term"": ""price"", ""polarity"": ""positive"", ""start"": 43, ""end"": 48}, {""term"": ""decor"", ""polarity"": ""negative"", ""start"": 68, ""end"": 73}]"
+2333,Dakshin is one of the few affordable and tasty Indian restaurant in the upper east side.,[]
+3626,"If I could rate the people this place would be off the charts - unfortunately - the pizza, sorry - not the best in NYC.","[{""term"": ""people"", ""polarity"": ""positive"", ""start"": 20, ""end"": 26}, {""term"": ""pizza"", ""polarity"": ""negative"", ""start"": 84, ""end"": 89}]"
+3005,we were seated at the sushi bar in front of yasuda.,"[{""term"": ""sushi bar"", ""polarity"": ""neutral"", ""start"": 22, ""end"": 31}]"
+1688,All my co-workers were amazed at how small the dish was.,"[{""term"": ""dish"", ""polarity"": ""negative"", ""start"": 47, ""end"": 51}]"
+1573,We had a good time.,[]
+2482,"Especially liked chicken tikka and the naan, and the dals.","[{""term"": ""chicken tikka"", ""polarity"": ""positive"", ""start"": 17, ""end"": 30}, {""term"": ""naan"", ""polarity"": ""positive"", ""start"": 39, ""end"": 43}, {""term"": ""dals"", ""polarity"": ""positive"", ""start"": 53, ""end"": 57}]"
+1240,"Apparently, the good cook works then.","[{""term"": ""cook"", ""polarity"": ""positive"", ""start"": 21, ""end"": 25}]"
+3490,We have lived in Chelsea for two years and have never noticed this restaurant.,[]
+413,We were sorry to check them off our list as we had enjoyed and recommended the place in the past.,[]
+58,"A cool bar with great food, and tons of excellent beer.","[{""term"": ""bar"", ""polarity"": ""positive"", ""start"": 7, ""end"": 10}, {""term"": ""food"", ""polarity"": ""positive"", ""start"": 22, ""end"": 26}, {""term"": ""beer"", ""polarity"": ""positive"", ""start"": 50, ""end"": 54}]"
+2198,Faan is sooo good.,[]
+3542,Maybe it was just an unintentional mistake but I've experienced the same with other restaurants so I don't appreciate such practice.,[]
+178,The waitress was very patient with us and the food is phenomenal!,"[{""term"": ""waitress"", ""polarity"": ""positive"", ""start"": 4, ""end"": 12}, {""term"": ""food"", ""polarity"": ""positive"", ""start"": 46, ""end"": 50}]"
+1959,We did have to wait at the bar for approx.,"[{""term"": ""bar"", ""polarity"": ""neutral"", ""start"": 27, ""end"": 30}]"
+1250,I ordered the chu chu curry and my friend ordered the pad thai chicken.,"[{""term"": ""chu chu curry"", ""polarity"": ""neutral"", ""start"": 14, ""end"": 27}, {""term"": ""pad thai chicken"", ""polarity"": ""neutral"", ""start"": 54, ""end"": 70}]"
+1157,Right off the major deegan you get ladies from all over the city.,"[{""term"": ""ladies"", ""polarity"": ""positive"", ""start"": 35, ""end"": 41}]"
+1319,"The most annoying thing, though, is the fact that the servers seem to be trained to drive revenue.","[{""term"": ""servers"", ""polarity"": ""negative"", ""start"": 54, ""end"": 61}]"
+3276,She gets 10 for her excellent service and advice.,"[{""term"": ""service"", ""polarity"": ""positive"", ""start"": 30, ""end"": 37}]"
+1140,"Anyways, if you're in the neighborhood to eat good food, I wouldn't waste my time trying to find something, rather go across the street to Tamari.","[{""term"": ""food"", ""polarity"": ""positive"", ""start"": 51, ""end"": 55}]"
+1198,The fish is fresh but the variety of fish is nothing out of ordinary.,"[{""term"": ""fish"", ""polarity"": ""positive"", ""start"": 4, ""end"": 8}, {""term"": ""variety of fish"", ""polarity"": ""negative"", ""start"": 26, ""end"": 41}]"
+836,"Besides, we were on vacation!",[]
+885,"While this is a pretty place in that overly cute French way, the food was insultingly horrible.","[{""term"": ""place"", ""polarity"": ""positive"", ""start"": 23, ""end"": 28}, {""term"": ""food"", ""polarity"": ""negative"", ""start"": 65, ""end"": 69}]"
+2236,"The food was not fresh, the sauces were bland and very oily.","[{""term"": ""food"", ""polarity"": ""negative"", ""start"": 4, ""end"": 8}, {""term"": ""sauces"", ""polarity"": ""negative"", ""start"": 28, ""end"": 34}]"
+2900,"The beverages were excellent, and the dessert was good.","[{""term"": ""beverages"", ""polarity"": ""positive"", ""start"": 4, ""end"": 13}, {""term"": ""dessert"", ""polarity"": ""positive"", ""start"": 38, ""end"": 45}]"
+3185,"Its a nice quiet location to go eat a good meal, relax, be able to talk and have a very good time.","[{""term"": ""location"", ""polarity"": ""positive"", ""start"": 17, ""end"": 25}, {""term"": ""meal"", ""polarity"": ""positive"", ""start"": 43, ""end"": 47}]"
+2599,The place is so cool and the service is prompt and curtious.,"[{""term"": ""service"", ""polarity"": ""positive"", ""start"": 29, ""end"": 36}, {""term"": ""place"", ""polarity"": ""positive"", ""start"": 4, ""end"": 9}]"
+1798,The last time I went we were seated at a table in a corridor next to the kitchen.,"[{""term"": ""table"", ""polarity"": ""negative"", ""start"": 41, ""end"": 46}]"
+904,I in all reality felt as if I had just gotten off Air France and was in the 8th District in Paris.,[]
+1468,This is a fun restaurant to go to.,[]
+2467,"Great wine, great food.","[{""term"": ""wine"", ""polarity"": ""positive"", ""start"": 6, ""end"": 10}, {""term"": ""food"", ""polarity"": ""positive"", ""start"": 18, ""end"": 22}]"
+964,"The wait staff is very friendly, if not overly efficient.","[{""term"": ""wait staff"", ""polarity"": ""positive"", ""start"": 4, ""end"": 14}]"
+1611,And it was quick which is very important.,[]
+2168,I loved it and would HIGHLY RECOMMEND.,[]
+576,Went here on a friend's reccomendation.,[]
+1994,I love and I know gourmet food by excellence!,"[{""term"": ""gourmet food"", ""polarity"": ""positive"", ""start"": 18, ""end"": 30}]"
+2451,The prices were fantastic.,"[{""term"": ""prices"", ""polarity"": ""positive"", ""start"": 4, ""end"": 10}]"
+1092,On a monthly basis my friends and I get together and have a girls night out.,[]
+2246,I will go back to Suan soon!,[]
+3017,"I am a 100 lb girl, had a glass of wine and a glass of beer prior to the dinner, and I was still HUNGRY after my visit to this place!","[{""term"": ""glass of wine"", ""polarity"": ""neutral"", ""start"": 26, ""end"": 39}, {""term"": ""glass of beer"", ""polarity"": ""neutral"", ""start"": 46, ""end"": 59}, {""term"": ""dinner"", ""polarity"": ""neutral"", ""start"": 73, ""end"": 79}]"
+3121,But the staff was so horrible to us.,"[{""term"": ""staff"", ""polarity"": ""negative"", ""start"": 8, ""end"": 13}]"
+1205,This is the best sushi in new york city - hands down.,"[{""term"": ""sushi"", ""polarity"": ""positive"", ""start"": 17, ""end"": 22}]"
+136,The takeout is great too since they give high quality tupperware as well.,"[{""term"": ""takeout"", ""polarity"": ""positive"", ""start"": 4, ""end"": 11}]"
+2167,The workers there also absolutely load the bagel with cream cheese (gets a little messy).,"[{""term"": ""workers"", ""polarity"": ""neutral"", ""start"": 4, ""end"": 11}, {""term"": ""bagel"", ""polarity"": ""neutral"", ""start"": 43, ""end"": 48}, {""term"": ""cream cheese"", ""polarity"": ""neutral"", ""start"": 54, ""end"": 66}]"
+682,One less manhattanite the better.,[]
+3004,"Admittedly, this is not the place for gigantic pieces of fish overflowing the plate (and thank goodness, in my opinion) but for simple, elegant sushi there is no better place in New York or anywhere in the US.","[{""term"": ""sushi"", ""polarity"": ""positive"", ""start"": 144, ""end"": 149}, {""term"": ""fish"", ""polarity"": ""neutral"", ""start"": 57, ""end"": 61}]"
+2300,less wait time for me!,"[{""term"": ""wait time"", ""polarity"": ""positive"", ""start"": 5, ""end"": 14}]"
+1231,Pick a bagel has the best bagels in the city.,"[{""term"": ""bagels"", ""polarity"": ""positive"", ""start"": 26, ""end"": 32}]"
+3202,"We are very particular about sushi and were both please with every choice which included: ceviche mix (special), crab dumplings, assorted sashimi, sushi and rolls, two types of sake, and the banana tempura.","[{""term"": ""sushi"", ""polarity"": ""positive"", ""start"": 29, ""end"": 34}, {""term"": ""ceviche mix (special)"", ""polarity"": ""positive"", ""start"": 90, ""end"": 111}, {""term"": ""crab dumplings"", ""polarity"": ""positive"", ""start"": 113, ""end"": 127}, {""term"": ""assorted sashimi"", ""polarity"": ""positive"", ""start"": 129, ""end"": 145}, {""term"": ""sushi"", ""polarity"": ""positive"", ""start"": 147, ""end"": 152}, {""term"": ""rolls"", ""polarity"": ""positive"", ""start"": 157, ""end"": 162}, {""term"": ""sake"", ""polarity"": ""positive"", ""start"": 177, ""end"": 181}, {""term"": ""banana tempura"", ""polarity"": ""positive"", ""start"": 191, ""end"": 205}]"
+1713,"Other than being a little crowded and a bit overpriced, the atmosphere is filled with energy (and the beautiful people of course) and the food was surprising good!","[{""term"": ""atmosphere"", ""polarity"": ""positive"", ""start"": 60, ""end"": 70}, {""term"": ""people"", ""polarity"": ""positive"", ""start"": 112, ""end"": 118}, {""term"": ""food"", ""polarity"": ""positive"", ""start"": 138, ""end"": 142}]"
+402,"I wasn't there for the Half-Price Saturday Night Special, but Tuesday Night.","[{""term"": ""Half-Price Saturday Night Special"", ""polarity"": ""neutral"", ""start"": 23, ""end"": 56}]"
+2579,A must try!,[]
+2765,This quaint and romantic trattoria is at the top of my Manhattan restaurant list.,[]
+3367,"Best of all is the warm vibe, the owner is super friendly and service is fast.","[{""term"": ""vibe"", ""polarity"": ""positive"", ""start"": 24, ""end"": 28}, {""term"": ""owner"", ""polarity"": ""positive"", ""start"": 34, ""end"": 39}, {""term"": ""service"", ""polarity"": ""positive"", ""start"": 62, ""end"": 69}]"
+3026,"The blond wood decor is very soothing, the premium sake is excellent and the service is great.","[{""term"": ""blond wood decor"", ""polarity"": ""positive"", ""start"": 4, ""end"": 20}, {""term"": ""sake"", ""polarity"": ""positive"", ""start"": 51, ""end"": 55}, {""term"": ""service"", ""polarity"": ""positive"", ""start"": 77, ""end"": 84}]"
+2065,I definitely will go back.,[]
+3119,I would definitely recommend Mary's and am making it one of my regular neighborhood haunts.,[]
+1903,"My husbands was perfect, my was well done and dry.",[]
+784,"If you are in a big group, this place is perfect because it recomends sharing - they have lazy susans on most tables - even families can feel comfortable here.","[{""term"": ""lazy susans"", ""polarity"": ""positive"", ""start"": 90, ""end"": 101}, {""term"": ""tables"", ""polarity"": ""positive"", ""start"": 110, ""end"": 116}]"
+987,Gigino's in Wagner Park is so enjoyable.,[]
+1878,The wine selection (by the glass and bottle) is wonderful and I always recommend that friends make a reservation if they're going to be in town.,"[{""term"": ""wine selection"", ""polarity"": ""positive"", ""start"": 4, ""end"": 18}, {""term"": ""reservation"", ""polarity"": ""neutral"", ""start"": 101, ""end"": 112}]"
+547,I've had to wait only a few times during lunch but this place is definitely worth the wait.,"[{""term"": ""lunch"", ""polarity"": ""neutral"", ""start"": 41, ""end"": 46}, {""term"": ""wait"", ""polarity"": ""positive"", ""start"": 86, ""end"": 90}]"
+605,Wow over 100 beers to choose from.,"[{""term"": ""beers"", ""polarity"": ""positive"", ""start"": 13, ""end"": 18}]"
+390,i would just ask for no oil next time.,"[{""term"": ""oil"", ""polarity"": ""negative"", ""start"": 24, ""end"": 27}]"
+1800,"We asked to be moved (which took half an hour), and then were seated in a high traffic area in the back, even though the rest of the room was practically empty.","[{""term"": ""room"", ""polarity"": ""neutral"", ""start"": 133, ""end"": 137}, {""term"": ""area"", ""polarity"": ""negative"", ""start"": 87, ""end"": 91}]"
+3629,It's just O.K. pizza.,"[{""term"": ""pizza"", ""polarity"": ""neutral"", ""start"": 15, ""end"": 20}]"
+444,Veal Parmigana - Better than Patsy's!,"[{""term"": ""Veal Parmigana"", ""polarity"": ""positive"", ""start"": 0, ""end"": 14}]"
+2320,"Service was slow, but the people were friendly.","[{""term"": ""Service"", ""polarity"": ""negative"", ""start"": 0, ""end"": 7}, {""term"": ""people"", ""polarity"": ""positive"", ""start"": 26, ""end"": 32}]"
+2432,The main downside to the place is the nazi-like guy running it who constantly complains about the noise level.,"[{""term"": ""noise level"", ""polarity"": ""negative"", ""start"": 98, ""end"": 109}, {""term"": ""guy"", ""polarity"": ""negative"", ""start"": 48, ""end"": 51}]"
+943,Very good wine choices.,"[{""term"": ""wine choices"", ""polarity"": ""positive"", ""start"": 10, ""end"": 22}]"
+748,Surprisingly nothing could be further from the truth.,[]
+1977,"Forget the rush and the wait and the noise (which isn't actually that bad), I mean please, who goes to a steakhouse to be coddled and romantic?","[{""term"": ""wait"", ""polarity"": ""conflict"", ""start"": 24, ""end"": 28}, {""term"": ""noise"", ""polarity"": ""conflict"", ""start"": 37, ""end"": 42}, {""term"": ""rush"", ""polarity"": ""conflict"", ""start"": 11, ""end"": 15}]"
+1437,"Be careful, when they say spicy, they mean it!",[]
+808,i would go again if i didn't have to pay.,[]
+1049,Mizu is home to creative and unique rolls not to found anywhere else.,"[{""term"": ""rolls"", ""polarity"": ""positive"", ""start"": 36, ""end"": 41}]"
+762,I went to Ruby Foo's after work with a group of 6.,[]
+1950,I went to Del Frisco's Friday night with my boyfriend for an 8:00 reservation.,"[{""term"": ""reservation"", ""polarity"": ""neutral"", ""start"": 66, ""end"": 77}]"
+1152,If you like your music blasted and the system isnt that great and if you want to pay at least 100 dollar bottle minimun then you'll love it here.,"[{""term"": ""music"", ""polarity"": ""negative"", ""start"": 17, ""end"": 22}, {""term"": ""bottle minimun"", ""polarity"": ""negative"", ""start"": 105, ""end"": 119}]"
+2910,I've lived in NY for 5 years and this place has it all.,[]
+3067,All the food was hot tasty.,"[{""term"": ""food"", ""polarity"": ""positive"", ""start"": 8, ""end"": 12}]"
+880,"After hearing a lot of great things about the restaurant, and passing by it on a daily basis, we decided to try.",[]
+3623,It's one of our favorite places to eat in NY.,[]
+1778,"The atmosphere is nothing special, but it feels like a Sushi establishment in Tokyo.","[{""term"": ""atmosphere"", ""polarity"": ""neutral"", ""start"": 4, ""end"": 14}]"
+876,"When we left at 8:00 PM, it was packed and noisy.",[]
+1394,The atmosphere is much better than Sripraphai (more modern and sleek).,"[{""term"": ""atmosphere"", ""polarity"": ""positive"", ""start"": 4, ""end"": 14}]"
+3710,Price no more than a Jersey deli but way better.,"[{""term"": ""Price"", ""polarity"": ""positive"", ""start"": 0, ""end"": 5}]"
+1070,A little crowded but they move that line really fast!,[]
+1973,"The overall price tag was very very expensive, something I did expect.","[{""term"": ""price tag"", ""polarity"": ""negative"", ""start"": 12, ""end"": 21}]"
+2912,"The dishes offered were unique, very tasty and fresh from the lamb sausages, sardines with biscuits, large whole shrimp to the amazing pistachio ice cream (the best and freshest I've ever had).","[{""term"": ""dishes"", ""polarity"": ""positive"", ""start"": 4, ""end"": 10}, {""term"": ""lamb sausages"", ""polarity"": ""positive"", ""start"": 62, ""end"": 75}, {""term"": ""sardines with biscuits"", ""polarity"": ""positive"", ""start"": 77, ""end"": 99}, {""term"": ""large whole shrimp"", ""polarity"": ""positive"", ""start"": 101, ""end"": 119}, {""term"": ""pistachio ice cream"", ""polarity"": ""positive"", ""start"": 135, ""end"": 154}]"
+2631,"I have had so many dinners here and it's always been perfect - on a date with my husband, with my mom, with girlfriends and larger groups.","[{""term"": ""dinners"", ""polarity"": ""positive"", ""start"": 19, ""end"": 26}]"
+1639,"The wine list isn't great, and the desserts are shipped in from Bruno's down the street, which is not as good as it used to be.","[{""term"": ""wine list"", ""polarity"": ""negative"", ""start"": 4, ""end"": 13}, {""term"": ""desserts"", ""polarity"": ""negative"", ""start"": 35, ""end"": 43}]"
+2000,"For $760 for 2 people, it's a once in a lifetime experience.",[]
+2446,This is the best thing in Soho.,[]
+2297,"By far, the best pizza in Manhattan.","[{""term"": ""pizza"", ""polarity"": ""positive"", ""start"": 17, ""end"": 22}]"
+2211,And the Tom Kha soup was pathetic.,"[{""term"": ""Tom Kha soup"", ""polarity"": ""negative"", ""start"": 8, ""end"": 20}]"
+642,Enjoy!!!,[]
+1785,"It costs $2 extra to turn a regular roll into an inside-out roll, but the roll more than triples in size, and that's not just from the rice.","[{""term"": ""roll"", ""polarity"": ""negative"", ""start"": 36, ""end"": 40}, {""term"": ""roll"", ""polarity"": ""negative"", ""start"": 60, ""end"": 64}, {""term"": ""roll"", ""polarity"": ""negative"", ""start"": 74, ""end"": 78}, {""term"": ""rice"", ""polarity"": ""neutral"", ""start"": 135, ""end"": 139}]"
+2408,"at night, but it's hard to hear your own conversation with everyone else competing for that same luxury - the music playing in the background is also voluminous.","[{""term"": ""music"", ""polarity"": ""negative"", ""start"": 110, ""end"": 115}]"
+1743,"The pizza is delicious - they use fresh mozzarella instead of the cheap, frozen, shredded cheese common to most pizzaria's.","[{""term"": ""pizza"", ""polarity"": ""positive"", ""start"": 4, ""end"": 9}, {""term"": ""fresh mozzarella"", ""polarity"": ""positive"", ""start"": 34, ""end"": 50}, {""term"": ""cheese"", ""polarity"": ""negative"", ""start"": 90, ""end"": 96}]"
+1557,"(or sister, in my case!).",[]
+2978,"Have recommended the place to friends, always gets good response.",[]
+2617,I thought I had died and gone to heaven.,[]
+3538,"After reading the good reviews of this restaurant, I decided to give it a try with two friends.",[]
+1098,I have been to Roth's twice and both times were very disappointing.,[]
+2419,This is the pinnacle of Indian Fast Food (all fast foods in my opinion).,"[{""term"": ""Indian Fast Food"", ""polarity"": ""positive"", ""start"": 24, ""end"": 40}]"
+1989,"The second you walk through the heavy vault like door, with people anticipating your arrival you get the sense that you are going to have the dining ride of a lifetime.","[{""term"": ""door"", ""polarity"": ""neutral"", ""start"": 49, ""end"": 53}]"
+2580,"If it isn't for the food (A+++), it must be the service or the ambience.","[{""term"": ""food"", ""polarity"": ""positive"", ""start"": 20, ""end"": 24}, {""term"": ""service"", ""polarity"": ""positive"", ""start"": 48, ""end"": 55}, {""term"": ""ambience"", ""polarity"": ""positive"", ""start"": 63, ""end"": 71}]"
+338,The soup for the udon was soy sauce and water.,"[{""term"": ""soup for the udon"", ""polarity"": ""negative"", ""start"": 4, ""end"": 21}, {""term"": ""soy sauce"", ""polarity"": ""neutral"", ""start"": 26, ""end"": 35}, {""term"": ""water"", ""polarity"": ""neutral"", ""start"": 40, ""end"": 45}]"
+1853,"I had the salmon dish and while it was fine, for the price paid, I expected it to have some type of flavor.","[{""term"": ""salmon dish"", ""polarity"": ""conflict"", ""start"": 10, ""end"": 21}, {""term"": ""flavor"", ""polarity"": ""negative"", ""start"": 100, ""end"": 106}, {""term"": ""price"", ""polarity"": ""neutral"", ""start"": 53, ""end"": 58}]"
+2817,"It's also attached to Angel's Share, which is a cool, more romantic bar...","[{""term"": ""bar"", ""polarity"": ""positive"", ""start"": 68, ""end"": 71}]"
+2363,Fish was overdone.,"[{""term"": ""Fish"", ""polarity"": ""negative"", ""start"": 0, ""end"": 4}]"
+928,I care more about the food and ambience.,"[{""term"": ""food"", ""polarity"": ""neutral"", ""start"": 22, ""end"": 26}, {""term"": ""ambience"", ""polarity"": ""neutral"", ""start"": 31, ""end"": 39}]"
+3609,And affordable.,[]
+2082,We all felt it was worth it.,[]
+866,The staff there is very attentive and down to earth.,"[{""term"": ""staff"", ""polarity"": ""positive"", ""start"": 4, ""end"": 9}]"
+8,"The service was terrible, we had to wait for everything and ask several of different people for the same thing before we were allowed to be served.","[{""term"": ""service"", ""polarity"": ""negative"", ""start"": 4, ""end"": 11}, {""term"": ""served"", ""polarity"": ""negative"", ""start"": 140, ""end"": 146}]"
+250,"I understand the area and folks you need not come here for the romantic, alluring ambiance or the five star service featuring a sommlier and a complicated maze of captain and back waiters - you come for the authentic foods, the tastes, the experiance.","[{""term"": ""ambiance"", ""polarity"": ""positive"", ""start"": 82, ""end"": 90}, {""term"": ""service"", ""polarity"": ""positive"", ""start"": 108, ""end"": 115}, {""term"": ""foods"", ""polarity"": ""positive"", ""start"": 217, ""end"": 222}, {""term"": ""tastes"", ""polarity"": ""positive"", ""start"": 228, ""end"": 234}, {""term"": ""sommlier"", ""polarity"": ""positive"", ""start"": 128, ""end"": 136}, {""term"": ""captain"", ""polarity"": ""positive"", ""start"": 163, ""end"": 170}, {""term"": ""back waiters"", ""polarity"": ""positive"", ""start"": 175, ""end"": 187}]"
+2635,I cannot recommend OG more highly if I tried - check it out for yourself.,[]
+166,"Yet paired with such rude service, would never recommend for anyone interested in carrying any kind of conversation while there.","[{""term"": ""service"", ""polarity"": ""negative"", ""start"": 26, ""end"": 33}]"
+1956,"If you're looking for a great meal at a decent price, go to Del Frisco's!","[{""term"": ""meal"", ""polarity"": ""positive"", ""start"": 30, ""end"": 34}, {""term"": ""price"", ""polarity"": ""positive"", ""start"": 47, ""end"": 52}]"
+2503,"Also, the place is popular with families, so if you're bothered by children running loose like wild animals, come later at night to avoid them.",[]
+3088,The 'kamasutra' and 'bombay cosmopolitan' are excellent and will have you tipsy in no time.,"[{""term"": ""kamasutra"", ""polarity"": ""positive"", ""start"": 5, ""end"": 14}, {""term"": ""bombay cosmopolitan"", ""polarity"": ""positive"", ""start"": 21, ""end"": 40}]"
+3106,"However, I do not understand the extraordinary hype about this restaurant.",[]
+3358,I never had anything I didn't like here.,[]
+3685,"Overall, not worth the money.","[{""term"": ""money"", ""polarity"": ""negative"", ""start"": 23, ""end"": 28}]"
+3700,It seems like this is a place the locals like and the people working here liked it too.,[]
+2008,The brioche and lollies as party favors is a cute and sweet touch to a most memorable meal.,"[{""term"": ""brioche and lollies"", ""polarity"": ""positive"", ""start"": 4, ""end"": 23}, {""term"": ""meal"", ""polarity"": ""positive"", ""start"": 86, ""end"": 90}]"
+1664,Service was slow had to wait to order and get food although not crowded.,"[{""term"": ""Service"", ""polarity"": ""negative"", ""start"": 0, ""end"": 7}, {""term"": ""food"", ""polarity"": ""neutral"", ""start"": 46, ""end"": 50}]"
+3279,And the prices were way to high for what you get.,"[{""term"": ""prices"", ""polarity"": ""negative"", ""start"": 8, ""end"": 14}]"
+2325,The selection changes frequently but the basic dishes are always available.,"[{""term"": ""selection"", ""polarity"": ""neutral"", ""start"": 4, ""end"": 13}, {""term"": ""basic dishes"", ""polarity"": ""neutral"", ""start"": 41, ""end"": 53}]"
+1787,The Yellowtail was particularly good as well.,"[{""term"": ""Yellowtail"", ""polarity"": ""positive"", ""start"": 4, ""end"": 14}]"
+2128,Highly recommend this as great value for excellent sushi and service.,"[{""term"": ""sushi"", ""polarity"": ""positive"", ""start"": 51, ""end"": 56}, {""term"": ""service"", ""polarity"": ""positive"", ""start"": 61, ""end"": 68}, {""term"": ""value"", ""polarity"": ""positive"", ""start"": 31, ""end"": 36}]"
+1379,"To me it exemplifies Soho, cute, artsy, interesting.",[]
+2548,"Pizza and garlic knots are great as well, I order from them quite often and the delivery is always super quick!","[{""term"": ""Pizza"", ""polarity"": ""positive"", ""start"": 0, ""end"": 5}, {""term"": ""delivery"", ""polarity"": ""positive"", ""start"": 80, ""end"": 88}, {""term"": ""garlic knots"", ""polarity"": ""positive"", ""start"": 10, ""end"": 22}]"
+2769,A guaranteeed delight!,[]
+508,Frites were delicious if a bit on the thick side.,"[{""term"": ""Frites"", ""polarity"": ""positive"", ""start"": 0, ""end"": 6}]"
+1739,Always great service!,"[{""term"": ""service"", ""polarity"": ""positive"", ""start"": 13, ""end"": 20}]"
+1192,"They sell special sushi, everything have a topping, sauce and etc.","[{""term"": ""sushi"", ""polarity"": ""positive"", ""start"": 18, ""end"": 23}, {""term"": ""sauce"", ""polarity"": ""positive"", ""start"": 52, ""end"": 57}, {""term"": ""topping"", ""polarity"": ""positive"", ""start"": 43, ""end"": 50}]"
+969,"Light, refreshing summer rolls (not fried) remind me of Vietnamese places in Paris.","[{""term"": ""summer rolls"", ""polarity"": ""positive"", ""start"": 18, ""end"": 30}]"
+1987,"On the other hand, if you are not fooled easily, you will find hundreds of restaurants that will give you service and ambiance that is on par with Alain Ducasse, and food that will outshine in presentaion, taste, choice, quality and quantity.","[{""term"": ""service"", ""polarity"": ""neutral"", ""start"": 106, ""end"": 113}, {""term"": ""ambiance"", ""polarity"": ""neutral"", ""start"": 118, ""end"": 126}, {""term"": ""food"", ""polarity"": ""negative"", ""start"": 166, ""end"": 170}, {""term"": ""presentaion"", ""polarity"": ""negative"", ""start"": 193, ""end"": 204}, {""term"": ""taste"", ""polarity"": ""negative"", ""start"": 206, ""end"": 211}, {""term"": ""choice"", ""polarity"": ""negative"", ""start"": 213, ""end"": 219}, {""term"": ""quality"", ""polarity"": ""negative"", ""start"": 221, ""end"": 228}, {""term"": ""quantity"", ""polarity"": ""negative"", ""start"": 233, ""end"": 241}]"
+1380,Definately check it out!!!,[]
+2662,Unbelievable.,[]
+2818,This was my frist time at Cafe St. Bart's and I must say how delicous the food and the service was.,"[{""term"": ""food"", ""polarity"": ""positive"", ""start"": 74, ""end"": 78}, {""term"": ""service"", ""polarity"": ""positive"", ""start"": 87, ""end"": 94}]"
+862,The decor is very simple but comfortable.,"[{""term"": ""decor"", ""polarity"": ""conflict"", ""start"": 4, ""end"": 9}]"
+3193,"The service is ok, some of the people didn't get what they asked for.","[{""term"": ""service"", ""polarity"": ""neutral"", ""start"": 4, ""end"": 11}]"
+3234,We go on Mondays for the prix fixe and our experience with the food has been comparable to Blue Ribbon.,"[{""term"": ""food"", ""polarity"": ""neutral"", ""start"": 63, ""end"": 67}, {""term"": ""prix fixe"", ""polarity"": ""neutral"", ""start"": 25, ""end"": 34}]"
+1145,I try my best to give an accurate description of any establishment visited.,[]
+524,LOVE the atmosphere - felt like I was in Paris.,"[{""term"": ""atmosphere"", ""polarity"": ""positive"", ""start"": 9, ""end"": 19}]"
+2250,Suan has challenged this loyalty.,[]
+1536,Get the soup and a nosh (pastrami sandwich) for $8 and you're golden.,"[{""term"": ""soup"", ""polarity"": ""positive"", ""start"": 8, ""end"": 12}, {""term"": ""nosh (pastrami sandwich)"", ""polarity"": ""positive"", ""start"": 19, ""end"": 43}]"
+3517,The food always tastes fresh and served promptly.,"[{""term"": ""food"", ""polarity"": ""positive"", ""start"": 4, ""end"": 8}, {""term"": ""served"", ""polarity"": ""positive"", ""start"": 33, ""end"": 39}]"
+1578,Our food was great too!,"[{""term"": ""food"", ""polarity"": ""positive"", ""start"": 4, ""end"": 8}]"
+397,Try the lobster teriyaki and the rose special roll.,"[{""term"": ""lobster teriyaki"", ""polarity"": ""positive"", ""start"": 8, ""end"": 24}, {""term"": ""rose special roll"", ""polarity"": ""positive"", ""start"": 33, ""end"": 50}]"
+3249,"Unfortunately, the food is outstanding, but everything else about this restaurant is the pits.","[{""term"": ""food"", ""polarity"": ""positive"", ""start"": 19, ""end"": 23}]"
+1013,By far this is the only chinese desserts place I know in NY or anywhere close in the Northeastern America that serves desserts with frog jelly in a couple of varieties and pig feet ginger simmered in black vinegar.,"[{""term"": ""pig feet ginger simmered in black vinegar"", ""polarity"": ""positive"", ""start"": 172, ""end"": 213}, {""term"": ""desserts with frog jelly"", ""polarity"": ""positive"", ""start"": 118, ""end"": 142}]"
+2030,Our friendly server made great food suggestions and also sent both the sommelier and the fromager to the table to help suggest different pairings for wine and cheese.,"[{""term"": ""food suggestions"", ""polarity"": ""positive"", ""start"": 31, ""end"": 47}, {""term"": ""server"", ""polarity"": ""positive"", ""start"": 13, ""end"": 19}, {""term"": ""sommelier"", ""polarity"": ""positive"", ""start"": 71, ""end"": 80}, {""term"": ""fromager"", ""polarity"": ""positive"", ""start"": 89, ""end"": 97}, {""term"": ""wine"", ""polarity"": ""neutral"", ""start"": 150, ""end"": 154}, {""term"": ""cheese"", ""polarity"": ""neutral"", ""start"": 159, ""end"": 165}]"
+913,Traditional French decour was pleasant though the hall was rather noisy - the restaurant was full and we had to raise our voices to be able to maintain a conversation.,"[{""term"": ""Traditional French decour"", ""polarity"": ""positive"", ""start"": 0, ""end"": 25}, {""term"": ""hall"", ""polarity"": ""negative"", ""start"": 50, ""end"": 54}]"
+3481,If I wanted to deal with a crappy scene and annoying customers I'd go out in Manhattan.,"[{""term"": ""scene"", ""polarity"": ""negative"", ""start"": 34, ""end"": 39}, {""term"": ""customers"", ""polarity"": ""negative"", ""start"": 53, ""end"": 62}]"
+1887,It is kinda nosiy and the tables are close together but it's still a beautiful place to enjoy a nice dinner.,"[{""term"": ""tables"", ""polarity"": ""negative"", ""start"": 26, ""end"": 32}, {""term"": ""dinner"", ""polarity"": ""positive"", ""start"": 101, ""end"": 107}, {""term"": ""place"", ""polarity"": ""positive"", ""start"": 79, ""end"": 84}]"
+467,A word to the wise - the Hoboken health inspector clued me to his findings that this is THE cleanest restaurant in town.,[]
+1325,"I took my girlfriend there for her birthday last night and we had a relaxing, really good meal.","[{""term"": ""meal"", ""polarity"": ""positive"", ""start"": 90, ""end"": 94}]"
+2533,I love this cozy around the way Rest.,[]
+3506,"For years, I thought Tuscan cuisine was the best, but Salvatore converted me to the hearty Neapolitan fare on my first visit.","[{""term"": ""Tuscan cuisine"", ""polarity"": ""conflict"", ""start"": 21, ""end"": 35}, {""term"": ""Neapolitan fare"", ""polarity"": ""positive"", ""start"": 91, ""end"": 106}]"
+173,"Food is usually very good, though ocasionally I wondered about freshmess of raw vegatables in side orders.","[{""term"": ""Food"", ""polarity"": ""conflict"", ""start"": 0, ""end"": 4}, {""term"": ""raw vegatables"", ""polarity"": ""negative"", ""start"": 76, ""end"": 90}]"
+293,Just don't do it.,[]
+2647,Patroon features a nice cigar bar and has great staff.,"[{""term"": ""cigar bar"", ""polarity"": ""positive"", ""start"": 24, ""end"": 33}, {""term"": ""staff"", ""polarity"": ""positive"", ""start"": 48, ""end"": 53}]"
+2360,--Eat Club is a roving group of NYC gluttons,[]
+363,"great wine list (italian), good food, service was INITIALLY fine.","[{""term"": ""wine list"", ""polarity"": ""positive"", ""start"": 6, ""end"": 15}, {""term"": ""food"", ""polarity"": ""positive"", ""start"": 32, ""end"": 36}, {""term"": ""service"", ""polarity"": ""conflict"", ""start"": 38, ""end"": 45}]"
+1052,Good bagels and good cream cheese.,"[{""term"": ""bagels"", ""polarity"": ""positive"", ""start"": 5, ""end"": 11}, {""term"": ""cream cheese"", ""polarity"": ""positive"", ""start"": 21, ""end"": 33}]"
+3411,Even my Indian friend couldn't believe how good and tasty everything was.,[]
+3023,I've been here twice now.,[]
+3577,So rushing us out was absolutely unnecessary!,[]
+1569,The characters really make for an enjoyable experience.,[]
+1011,We actually left hungry and went across the street to Wo Hop at 15 Mott street for some good chinese food.,"[{""term"": ""chinese food"", ""polarity"": ""positive"", ""start"": 93, ""end"": 105}]"
+1645,$20 gets you unlimited sushi of a very high quality- I even took a friend here from Japan who said it was one of the best sushi places in the US that he has been to.,"[{""term"": ""sushi"", ""polarity"": ""positive"", ""start"": 23, ""end"": 28}, {""term"": ""sushi places"", ""polarity"": ""positive"", ""start"": 122, ""end"": 134}, {""term"": ""quality"", ""polarity"": ""positive"", ""start"": 44, ""end"": 51}]"
+2945,"While the room is not particularly comfortable, once you're seated you'll forget about everything except what's on your plate.","[{""term"": ""room"", ""polarity"": ""negative"", ""start"": 10, ""end"": 14}, {""term"": ""plate"", ""polarity"": ""positive"", ""start"": 120, ""end"": 125}]"
+1159,"After dinner, take your date to the HUGE dance floor, probably one of the biggest you'll see in NY.","[{""term"": ""dance floor"", ""polarity"": ""positive"", ""start"": 41, ""end"": 52}, {""term"": ""dinner"", ""polarity"": ""neutral"", ""start"": 6, ""end"": 12}]"
+1722,"The wait staff is pleasant, fun, and for the most part gorgeous (in the wonderful aesthetic beautification way, not in that she's-way-cuter-than-me-that-b@#$* way).","[{""term"": ""wait staff"", ""polarity"": ""positive"", ""start"": 4, ""end"": 14}]"
+2798,it helps if you know what to order.,[]
+2974,"The Steak Tartare is a great bet, they fix it for you at the table.","[{""term"": ""Steak Tartare"", ""polarity"": ""positive"", ""start"": 4, ""end"": 17}]"
+1415,"Disappointing food, lousy service.","[{""term"": ""food"", ""polarity"": ""negative"", ""start"": 14, ""end"": 18}, {""term"": ""service"", ""polarity"": ""negative"", ""start"": 26, ""end"": 33}]"
+1839,Food is great and inexpensive.,"[{""term"": ""Food"", ""polarity"": ""positive"", ""start"": 0, ""end"": 4}]"
+3000,Perhaps the last reviewer (who stated she was treated with attitude) lives in a parallel universe because I have never had anything but a perfect experience at Yasuda.,[]
+239,"Of course, it is crowded but who cares.",[]
+1477,"The portions are HUGE, so it might be good to order three things to split (rather than one appetizer and entree per person) for two people.","[{""term"": ""portions"", ""polarity"": ""positive"", ""start"": 4, ""end"": 12}, {""term"": ""appetizer"", ""polarity"": ""neutral"", ""start"": 91, ""end"": 100}, {""term"": ""entree"", ""polarity"": ""neutral"", ""start"": 105, ""end"": 111}]"
+2934,Not what I wanted to hear.,[]
+2330,"When family came in he gave them apps to test their palets, and then ordered for them.","[{""term"": ""apps"", ""polarity"": ""neutral"", ""start"": 33, ""end"": 37}]"
+176,This place is great.,[]
+1374,I have been twice to this restaurant.,[]
+1690,I was really disappointed ant wanted to tell everyone not to go eat or even take out food from there.,"[{""term"": ""food"", ""polarity"": ""negative"", ""start"": 85, ""end"": 89}]"
+1402,I love Indian food and consider myself to be quite an expert on it.,"[{""term"": ""Indian food"", ""polarity"": ""positive"", ""start"": 7, ""end"": 18}]"
+2928,Problem is nothing at Prune is particularly memorable.,[]
+1535,"They might be all business at the counter when you give your order, but their food says I love you.","[{""term"": ""food"", ""polarity"": ""positive"", ""start"": 78, ""end"": 82}, {""term"": ""counter"", ""polarity"": ""negative"", ""start"": 34, ""end"": 41}]"
+41,Horrible food and Horrible service.,"[{""term"": ""food"", ""polarity"": ""negative"", ""start"": 9, ""end"": 13}, {""term"": ""service"", ""polarity"": ""negative"", ""start"": 27, ""end"": 34}]"
+1112,Great find!!!,[]
+1933,Threw my fiance's surprise 30th birthday dinner here couldn't be happier.,"[{""term"": ""dinner"", ""polarity"": ""neutral"", ""start"": 41, ""end"": 47}]"
+2792,A real dissapointment.,[]
+3251,"Then, IF they answer the phone, you're lucky if they don't hang up on you!",[]
+2425,"I need at least three rolls to be full, and that's at least $14.00!","[{""term"": ""rolls"", ""polarity"": ""neutral"", ""start"": 22, ""end"": 27}]"
+1243,"Place should also have a 1,2,3 chili rating to be more authentic...",[]
+1214,If you are in the area try The Bagel Shoppe on 74th street which is 3 blocks away on 2nd Ave.,[]
+3108,"The food is good, but very expensive for the casualness of it.","[{""term"": ""food"", ""polarity"": ""conflict"", ""start"": 4, ""end"": 8}]"
+1148,"Not only would I not recommend Jimmy's restaurants to friends, I would strongly suggest they go anywhere but.",[]
+2061,but overall i give it a 10,[]
+1426,This is also where I was from.,[]
+1575,Our family never expected such incredible entertainment in a restaurant.,"[{""term"": ""entertainment"", ""polarity"": ""positive"", ""start"": 42, ""end"": 55}]"
+2707,Go inside and you won't want to leave.,[]
+1334,"By the time we were done, it was past 1:00am.",[]
+1170,I go back in line like three times on average until I can't walk anymore.,"[{""term"": ""line"", ""polarity"": ""negative"", ""start"": 13, ""end"": 17}]"
+686,I've been there three times and have always had wonderful experiences.,[]
+129,They are located in the middle of Chinatown!,[]
+3247,"My wife and I also enjoyed the spinach, the Shanghai low mein, and other attractions.","[{""term"": ""spinach"", ""polarity"": ""positive"", ""start"": 31, ""end"": 38}, {""term"": ""Shanghai low mein"", ""polarity"": ""positive"", ""start"": 44, ""end"": 61}]"
+2575,We will be back.,[]
+3218,Will never be back.,[]
+3043,We usually just get some of the dinner specials and they are very reasonably priced and very tasty.,"[{""term"": ""dinner specials"", ""polarity"": ""positive"", ""start"": 32, ""end"": 47}, {""term"": ""priced"", ""polarity"": ""positive"", ""start"": 77, ""end"": 83}]"
+1650,This big draw is the all you can sushi here for $19.95!,"[{""term"": ""sushi"", ""polarity"": ""positive"", ""start"": 33, ""end"": 38}]"
+3355,"- for dessert we split chocolate cake and vanilla gelato (with espresso), which were tasty, but I thought a bit overpriced.","[{""term"": ""chocolate cake"", ""polarity"": ""conflict"", ""start"": 23, ""end"": 37}, {""term"": ""vanilla gelato (with espresso)"", ""polarity"": ""conflict"", ""start"": 42, ""end"": 72}, {""term"": ""dessert"", ""polarity"": ""conflict"", ""start"": 6, ""end"": 13}]"
+1841,Give it a try and enjoy.,[]
+3044,"I've had the chicken with garlic sauce, chicken with black bean sauce, and hunan chicken.","[{""term"": ""chicken with garlic sauce"", ""polarity"": ""neutral"", ""start"": 13, ""end"": 38}, {""term"": ""chicken with black bean sauce"", ""polarity"": ""neutral"", ""start"": 40, ""end"": 69}, {""term"": ""hunan chicken"", ""polarity"": ""neutral"", ""start"": 75, ""end"": 88}]"
+2109,"The sushi has been from average to below average, the wait service has always been sub-par the atmosphere goes from nice to really irritating (if you sit in the area beyond the kitchen, the acousitcs are horrid, everything echoes is extremely loud).","[{""term"": ""sushi"", ""polarity"": ""negative"", ""start"": 4, ""end"": 9}, {""term"": ""wait service"", ""polarity"": ""negative"", ""start"": 54, ""end"": 66}, {""term"": ""atmosphere"", ""polarity"": ""conflict"", ""start"": 95, ""end"": 105}, {""term"": ""area"", ""polarity"": ""negative"", ""start"": 161, ""end"": 165}]"
+1884,"The menu was impressive with selections ranging from a burger, to steak, to escargot.","[{""term"": ""menu"", ""polarity"": ""positive"", ""start"": 4, ""end"": 8}, {""term"": ""burger"", ""polarity"": ""neutral"", ""start"": 55, ""end"": 61}, {""term"": ""steak"", ""polarity"": ""neutral"", ""start"": 66, ""end"": 71}, {""term"": ""escargot"", ""polarity"": ""neutral"", ""start"": 76, ""end"": 84}]"
+130,The service is ok but could be better.,"[{""term"": ""service"", ""polarity"": ""negative"", ""start"": 4, ""end"": 11}]"
+2979,The food was actually aweful.,"[{""term"": ""food"", ""polarity"": ""negative"", ""start"": 4, ""end"": 8}]"
+30,The bartender on my most recent visit was so incredibly rude that I will never go back.,"[{""term"": ""bartender"", ""polarity"": ""negative"", ""start"": 4, ""end"": 13}]"
+2563,"I work near-by, and they have the BEST oatmeal in the neighborhood- not a packaged or quick-cooked item.","[{""term"": ""oatmeal"", ""polarity"": ""positive"", ""start"": 39, ""end"": 46}]"
+3436,The menu is limited but almost all of the dishes are excellent.,"[{""term"": ""menu"", ""polarity"": ""negative"", ""start"": 4, ""end"": 8}, {""term"": ""dishes"", ""polarity"": ""positive"", ""start"": 42, ""end"": 48}]"
+7,"I like Cafe Noir dont get me wrong, it is jsut that the people who work there are evil and incompetent!!","[{""term"": ""people"", ""polarity"": ""negative"", ""start"": 56, ""end"": 62}]"
+3701,"Late nite omelletes are not good here, there is no variety!","[{""term"": ""omelletes"", ""polarity"": ""negative"", ""start"": 10, ""end"": 19}]"
+168,Perhaps.,[]
+3599,The pizza was delivered cold and the cheese wasn't even fully melted!,"[{""term"": ""pizza"", ""polarity"": ""negative"", ""start"": 4, ""end"": 9}, {""term"": ""cheese"", ""polarity"": ""negative"", ""start"": 37, ""end"": 43}]"
+1947,"The staff is accomodating, the ambiance is exciting and yet relaxed, and the food is out of this world!","[{""term"": ""staff"", ""polarity"": ""positive"", ""start"": 4, ""end"": 9}, {""term"": ""ambiance"", ""polarity"": ""positive"", ""start"": 31, ""end"": 39}, {""term"": ""food"", ""polarity"": ""positive"", ""start"": 77, ""end"": 81}]"
+419,A friend from Seattle and I went on a Thursday night around 8:30.,[]
+1160,Some of the finest latin women you'll see in your life hang out at Jimmy's.,[]
+2275,"This place is a literal hole-in-the-wall that is buried within Doyers, right off of Pell St (barber's alley) in Chinatown.",[]
+2388,That's good and bad.,[]
+1398,"Delicious food, excellent service, and a pretty atmosphere make this a great choice for dinner and the $5.99 lunch buffet makes it an even better choice for lunch!","[{""term"": ""food"", ""polarity"": ""positive"", ""start"": 10, ""end"": 14}, {""term"": ""service"", ""polarity"": ""positive"", ""start"": 26, ""end"": 33}, {""term"": ""atmosphere"", ""polarity"": ""positive"", ""start"": 48, ""end"": 58}, {""term"": ""lunch buffet"", ""polarity"": ""positive"", ""start"": 109, ""end"": 121}, {""term"": ""dinner"", ""polarity"": ""positive"", ""start"": 88, ""end"": 94}, {""term"": ""lunch"", ""polarity"": ""positive"", ""start"": 157, ""end"": 162}]"
+1692,Nothing special about this place.,[]
+1093,"We try frequenting new restaurants all over the city, but any time that we  visit a restaurant other than Roth's we are always disappointed.",[]
+433,VT is what baby pizzas hope to be when they grow up.,"[{""term"": ""baby pizzas"", ""polarity"": ""neutral"", ""start"": 11, ""end"": 22}]"
+839,"Given the incredible architecture surrounding it, this place has no character.","[{""term"": ""architecture"", ""polarity"": ""positive"", ""start"": 21, ""end"": 33}, {""term"": ""place"", ""polarity"": ""negative"", ""start"": 55, ""end"": 60}]"
+937,INCREDIBLY POOR SERVICE AN FOOD QUALITY AT EXORBITANT PRICES.,"[{""term"": ""SERVICE"", ""polarity"": ""negative"", ""start"": 16, ""end"": 23}, {""term"": ""FOOD QUALITY"", ""polarity"": ""negative"", ""start"": 27, ""end"": 39}, {""term"": ""PRICES"", ""polarity"": ""negative"", ""start"": 54, ""end"": 60}]"
+1719,I recommend it!,[]
+3624,I hate this.,[]
+827,It was a very nice surprise.,[]
+2058,JUST AWSOME.,[]
