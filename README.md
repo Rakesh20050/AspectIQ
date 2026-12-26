@@ -349,7 +349,7 @@ AspectIQ provides an interactive Streamlit dashboard with four main sections.
 ---
 
 ## 10. Project Structure
-
+```text
 AspectIQ/
 │
 ├── .gitignore
