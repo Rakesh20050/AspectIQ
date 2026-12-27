@@ -1,495 +1,374 @@
-# AspectIQ – Aspect-Based Sentiment Analysis
+# AspectIQ | Aspect-Based Sentiment Analysis
 
-**AspectIQ** is an Aspect-Based Sentiment Analysis (ABSA) system that identifies individual aspects mentioned in a review and determines the sentiment expressed towards each aspect.
+![AI](https://img.shields.io/badge/Artificial_Intelligence-NLP-blue?style=for-the-badge)
+![Model](https://img.shields.io/badge/Model-DistilBERT-orange?style=for-the-badge)
+![Framework](https://img.shields.io/badge/Framework-PyTorch-red?style=for-the-badge)
+![Dashboard](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B?style=for-the-badge)
 
-Instead of assigning a single sentiment to an entire review, AspectIQ provides aspect-wise sentiment predictions, allowing users to understand what customers appreciate or dislike about a product or service.
+### Turning Customer Reviews into Meaningful Aspect-Level Insights
+
+AspectIQ is an AI-powered Aspect-Based Sentiment Analysis (ABSA) system that extracts individual aspects from customer reviews and determines the sentiment associated with each aspect.
+
+Instead of assigning one sentiment to an entire review, AspectIQ understands what customers like or dislike about specific features.
 
 ---
 
-## 1. Problem Statement
+## ✦ 01. Project Overview
 
-Traditional sentiment analysis systems generally classify an entire review as positive, negative, or neutral. However, a single review can express different opinions about multiple aspects.
+Traditional sentiment analysis identifies whether an entire review is positive, negative, or neutral. However, a single review can contain multiple opinions about different features.
 
-For example:
+**AspectIQ solves this problem by combining two NLP tasks:**
+
+- **Aspect Term Extraction (ATE):** Identifies specific aspects mentioned in a review.
+- **Aspect Sentiment Classification (ASC):** Predicts the sentiment associated with each extracted aspect.
+
+### See the Difference
+
+**Input Review**
 
 > "The camera quality is excellent, but the battery backup is poor."
 
-A conventional sentiment analysis system may classify this review as mixed or neutral, failing to capture the individual opinions.
+**AspectIQ Analysis**
 
-The actual sentiment is:
+| Extracted Aspect | Predicted Sentiment |
+|:---|:---|
+| Camera quality | 🟢 Positive |
+| Battery backup | 🔴 Negative |
 
-| Aspect | Sentiment |
-|---|---|
-| Camera quality | Positive |
-| Battery backup | Negative |
+This provides a more detailed understanding of customer opinions than conventional sentiment classification.
 
-Therefore, there is a need for a system that can identify individual aspects within a review and accurately determine the sentiment associated with each aspect.
+---
 
-AspectIQ addresses this problem through Aspect Term Extraction and Aspect Sentiment Classification.
+## ✦ 02. Problem Statement
 
-## 2. Project Objectives
+A customer review may express satisfaction with one feature while expressing dissatisfaction with another.
 
-The primary objectives of AspectIQ are:
+Traditional review-level sentiment classification cannot adequately capture these differences.
 
-1. **Aspect Term Extraction (ATE):** Identify and extract aspect terms explicitly mentioned in customer reviews.
-2. **Aspect Sentiment Classification (ASC):** Determine whether the sentiment associated with each extracted aspect is positive, negative, or neutral.
-3. **Integrated ABSA Pipeline:** Combine aspect extraction and sentiment classification into a unified prediction pipeline.
-4. **Model Training and Evaluation:** Fine-tune pretrained transformer models and evaluate their performance using appropriate machine learning metrics.
-5. **Interactive Dashboard:** Develop a Streamlit application that accepts reviews and displays aspect-wise sentiment predictions.
-6. **Analytical Insights:** Present sentiment distributions and aspect-level results to help users understand customer feedback.
+AspectIQ aims to identify individual aspects within a review and classify the sentiment associated with each aspect independently.
 
-## 3. Project Scope
+### Project Objectives
 
-AspectIQ focuses on two core ABSA tasks:
+- Extract meaningful aspect terms from customer reviews.
+- Identify sentiment at the individual aspect level.
+- Classify sentiments into positive, negative, and neutral categories.
+- Integrate aspect extraction and sentiment classification.
+- Provide an interactive interface for analysing customer feedback.
 
-### 3.1 Aspect Term Extraction (ATE)
+---
 
-ATE identifies specific product or service aspects mentioned in a review.
+## ✦ 03. System Architecture
 
-**Example:**
+AspectIQ follows a two-stage transformer-based architecture.
 
-Input:
+### End-to-End Workflow
 
-"The food was delicious, but the service was slow."
+```mermaid
+flowchart TD
+    A["Customer Review"] --> B["Text Preprocessing"]
+    B --> C["Aspect Term Extraction"]
+    C --> D["Extracted Aspect Terms"]
+    D --> E["Review-Aspect Pair Generation"]
+    E --> F["Aspect Sentiment Classification"]
+    F --> G["Sentiment Prediction"]
+    G --> H["Integrated ABSA Results"]
+    H --> I["Interactive Dashboard"]
 
-Extracted aspects:
-- food
-- service
+    style A fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style C fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+    style F fill:#ffedd5,stroke:#ea5800,color:#7c2d12
+    style I fill:#dcfce7,stroke:#16a34a,color:#14532d
+```
 
-The task is treated as a token-level sequence labelling problem using BIO tagging.
+### Two-Stage Model Pipeline
 
-| Tag | Meaning |
-|---|---|
-| B-ASP | Beginning of an aspect term |
-| I-ASP | Inside an aspect term |
-| O | Outside an aspect term |
+```mermaid
+flowchart LR
+    A["Input Review"] --> B["DistilBERT ATE"]
+    B --> C["BIO Tagging"]
+    C --> D["Aspect Extraction"]
+    D --> E["Review + Aspect Pair"]
+    E --> F["DistilBERT ASC"]
+    F --> G["Positive"]
+    F --> H["Negative"]
+    F --> I["Neutral"]
 
-### 3.2 Aspect Sentiment Classification (ASC)
-
-ASC determines the sentiment expressed towards a particular aspect.
-
-The model receives the review and an aspect as input and predicts the corresponding sentiment.
-
-**Example:**
-
-| Review | Aspect | Predicted Sentiment |
-|---|---|---|
-| The food was delicious, but service was slow. | food | Positive |
-| The food was delicious, but service was slow. | service | Negative |
-
-**Sentiment classes:**
-- Positive
-- Negative
-- Neutral
-
-Conflict-labelled examples are excluded from the three-class ASC dataset during preprocessing.
-
-### 3.3 Integrated ABSA Pipeline
-
-The two models are connected to form a complete pipeline:
-
-1. The user submits a review.
-2. The ATE model extracts aspect terms.
-3. Each extracted aspect is passed to the ASC model along with the original review.
-4. The ASC model predicts sentiment for each aspect.
-5. The pipeline returns structured aspect-wise results.
-6. The Streamlit dashboard displays the predictions.
-
-**Example output:**
-
-```json
-{
-  "review": "The camera quality is excellent, but battery backup is poor.",
-  "results": [
-    {
-      "aspect": "camera quality",
-      "sentiment": "positive"
-    },
-    {
-      "aspect": "battery backup",
-      "sentiment": "negative"
-    }
-  ]
-}
+    style B fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+    style F fill:#ffedd5,stroke:#ea5800,color:#7c2d12
 ```
 
 ---
 
-## 4. Technology Stack
+## ✦ 04. Core Components
 
-| Category | Technologies |
-|---|---|
-| Programming Language | Python |
-| Development Environment | Visual Studio Code |
-| Model Training | Google Colab |
-| Deep Learning Framework | PyTorch |
-| NLP Framework | Hugging Face Transformers |
-| Dataset Processing | Pandas, Python |
-| NLP Preprocessing | Python, Tokenizers |
-| Model Architecture | DistilBERT |
-| Machine Learning Evaluation | Scikit-learn |
-| Application Framework | Streamlit |
-| Data Visualization | Plotly |
-| Version Control | Git and GitHub |
-| Model Storage | Hugging Face Hub |
-| Data Format | XML, CSV, JSON |
-| Project Configuration | JSON |
+### 4.1 Aspect Term Extraction (ATE)
 
-**Trained model checkpoints:**
+ATE identifies specific features or attributes mentioned in customer reviews.
 
-- ATE: [rakesh5/aspectiq-ate-distilbert](https://huggingface.co/rakesh5/aspectiq-ate-distilbert)
-- ASC: [satish1231/ASPECTIQ_ASC](https://huggingface.co/satish1231/ASPECTIQ_ASC)
+| Configuration | Details |
+|:---|:---|
+| Base Model | DistilBERT |
+| Architecture | Token Classification |
+| Pretrained Model | `distilbert/distilbert-base-uncased` |
+| Labelling Scheme | BIO Tagging |
+
+**BIO Labels**
+
+| Label | Meaning |
+|:---|:---|
+| `B-ASP` | Beginning of an aspect term |
+| `I-ASP` | Inside an aspect term |
+| `O` | Outside an aspect term |
+
+The model predicts token-level labels to identify aspect boundaries and extract the corresponding terms.
+
+### 4.2 Aspect Sentiment Classification (ASC)
+
+ASC determines the sentiment expressed towards an individual aspect.
+
+| Configuration | Details |
+|:---|:---|
+| Base Model | DistilBERT |
+| Architecture | Sequence Classification |
+| Pretrained Model | `distilbert/distilbert-base-uncased` |
+| Input | Review-aspect text pairs |
+| Output | Three sentiment classes |
+
+**Sentiment Categories**
+
+- 🟢 Positive
+- 🔴 Negative
+- 🟡 Neutral
+
+Unlike ordinary review-level classification, ASC considers the context of a review in relation to a particular aspect.
+
+### 4.3 Integrated ABSA Pipeline
+
+The two trained models work together:
+
+1. Receive a customer review.
+2. Extract aspect terms using ATE.
+3. Generate review-aspect pairs.
+4. Predict sentiment using ASC.
+5. Combine the results into structured aspect-level output.
 
 ---
 
-## 5. Dataset
+## ✦ 05. Dataset and Preprocessing
 
-### SemEval 2014 – Task 4: Restaurant Reviews
+### Dataset Used
 
-AspectIQ uses the SemEval 2014 Task 4 Restaurant Reviews dataset for training and evaluating its Aspect Term Extraction (ATE) and Aspect Sentiment Classification (ASC) models.
+**SemEval 2014 Task 4 — Restaurant Reviews Dataset**
 
-The original XML annotations contain review sentences, aspect terms, sentiment polarities and character offsets.
+The project focuses on the restaurant domain and uses annotated customer reviews containing aspect terms and sentiment polarities.
 
-### Dataset Preprocessing
+### Preprocessing Pipeline
 
-The preprocessing pipeline converts the original annotations into two task-specific datasets:
+```mermaid
+flowchart TD
+    A["Raw Restaurant Review Dataset"] --> B["XML Parsing"]
+    B --> C["Annotation Extraction"]
+    C --> D["Data Quality Validation"]
+    D --> E["ATE Dataset Preparation"]
+    D --> F["ASC Dataset Preparation"]
+    E --> G["BIO Token Alignment"]
+    F --> H["Sentiment Encoding"]
+    G --> I["DistilBERT Tokenization"]
+    H --> I
+    I --> J["Train / Validation / Test Splits"]
+    J --> K["Processed CSV and JSON Files"]
 
-1. **ATE dataset:** Review sentences with BIO sequence labels for identifying aspect terms.
-2. **ASC dataset:** Review sentences paired with individual aspect terms and their corresponding sentiment labels.
+    style A fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style D fill:#fef3c7,stroke:#d97706,color:#78350f
+    style K fill:#dcfce7,stroke:#16a34a,color:#14532d
+```
 
-The preprocessing pipeline performs the following operations:
-
-- Extracts review sentences and aspect annotations.
-- Preserves aspect-term character offsets.
-- Generates BIO labels for ATE.
-- Creates review–aspect–sentiment examples for ASC.
-- Excludes conflict-labelled examples from the three-class ASC task.
-- Creates training, validation and testing splits.
-- Generates tokenized JSON files for model training.
-
-### Processed Dataset
+### Dataset Statistics
 
 | Dataset | Training | Validation | Testing |
-|---|---:|---:|---:|
+|:---|---:|---:|---:|
 | ATE | 2,736 | 305 | 800 |
 | ASC | 3,248 | 354 | 1,120 |
 
-The processed CSV and tokenized JSON files are stored under `dataset/processed/`.
+**ASC Sentiment Encoding**
 
-### Dataset Source
+| Sentiment | Label |
+|:---|---:|
+| Negative | 0 |
+| Neutral | 1 |
+| Positive | 2 |
 
-- **Dataset:** SemEval 2014 Task 4 – Restaurant Reviews
-- **Source:** [SemEval 2014 Task 4](https://alt.qcri.org/semeval2014/task4/)
-- **Original format:** XML
-- **Domain:** Restaurant reviews
-
-Raw dataset files are not included in the public repository. Refer to the dataset source and applicable usage restrictions before obtaining or redistributing the original data.
-
----
-
-## 6. Machine Learning Lifecycle
-
-AspectIQ follows the machine learning lifecycle through the following stages:
-
-| Stage | Description | Status |
-|---|---|---|
-| 1. Problem Definition | Defined aspect-level sentiment analysis using ATE and ASC. | Completed |
-| 2. Data Acquisition | Prepared the SemEval 2014 Restaurant Reviews dataset for model development. | Completed |
-| 3. Data Understanding | Analysed aspect annotations, sentiment labels and data distribution. | Completed |
-| 4. Data Preprocessing | Generated task-specific datasets, BIO labels and tokenized inputs. | Completed |
-| 5. Model Development | Fine-tuned DistilBERT-based ATE and ASC models. | Completed |
-| 6. Model Validation | Used validation data to assess model performance during development. | Completed |
-| 7. Model Evaluation | Evaluated both models using task-specific metrics and analysed classification errors. | Completed |
-| 8. Model Integration | Integrated ATE and ASC into a unified ABSA pipeline. | Completed |
-| 9. Application Development | Developed the Streamlit dashboard for individual and bulk review analysis. | Completed |
-| 10. Testing | Tested model inference, integrated predictions and dashboard functionality. | Completed |
+**Note:** Conflict-labelled examples were excluded from ASC because the implemented classifier supports three sentiment classes.
 
 ---
 
-## 7. Model Architecture and Implementation
+## ✦ 06. Technology Stack
 
-AspectIQ uses two independently trained DistilBERT-based models that work together to perform Aspect-Based Sentiment Analysis.
-
-### 7.1 Aspect Term Extraction (ATE)
-
-- **Architecture:** DistilBERT for token classification.
-- **Base Model:** `distilbert/distilbert-base-uncased`
-- **Task:** Token-level aspect extraction using BIO tagging.
-- **Maximum Sequence Length:** 256 tokens.
-- **Output:** Aspect terms, character offsets and extraction confidence scores.
-
-**Trained Model:**
-
-[rakesh5/aspectiq-ate-distilbert](https://huggingface.co/rakesh5/aspectiq-ate-distilbert)
-
-### 7.2 Aspect Sentiment Classification (ASC)
-
-- **Architecture:** DistilBERT for sequence classification.
-- **Base Model:** `distilbert/distilbert-base-uncased`
-- **Task:** Three-class aspect sentiment classification.
-- **Maximum Sequence Length:** 384 tokens.
-- **Input:** Original review and the corresponding aspect term.
-- **Aspect Marking:** `[unused0]` and `[unused1]` markers identify the target aspect.
-- **Output:** Positive, negative or neutral sentiment with a confidence score.
-
-**Trained Model:**
-
-[satish1231/ASPECTIQ_ASC](https://huggingface.co/satish1231/ASPECTIQ_ASC)
-
-### 7.3 Integrated Architecture
-
-The complete system follows this workflow:
-
-```text
-              CUSTOMER REVIEW
-                     |
-                     v
-              INPUT PROCESSING
-                     |
-                     v
-          ASPECT TERM EXTRACTION
-                   (ATE)
-                     |
-                     v
-              EXTRACTED ASPECTS
-                     |
-                     v
-        ASPECT SENTIMENT CLASSIFICATION
-                   (ASC)
-                     |
-                     v
-              RESULT INTEGRATION
-                     |
-                     v
-             STREAMLIT DASHBOARD
-                     |
-                     v
-            ASPECT-WISE SENTIMENT
-                   RESULTS
-```
+| Category | Technologies |
+|:---|:---|
+| Programming Language | Python |
+| Deep Learning | PyTorch |
+| NLP Framework | Hugging Face Transformers |
+| Pretrained Architecture | DistilBERT |
+| Data Processing | Pandas, NumPy |
+| Tokenization | Hugging Face Tokenizer |
+| Development | Google Colab, Jupyter Notebook |
+| Dashboard | Streamlit |
+| Version Control | Git, GitHub |
 
 ---
 
-## 8. Model Evaluation
+## ✦ 07. Model Training and Evaluation
 
-The two model components are evaluated independently using their respective test datasets.
+Both models were fine-tuned using the prepared restaurant review dataset.
 
-### 8.1 ATE Performance
+### ATE Performance
+
+Evaluation uses exact aspect-span matching on the test dataset.
 
 | Metric | Score |
-|---|---:|
-| Precision | 81.91% |
-| Recall | 87.04% |
-| F1-score | 84.40% |
+|:---|---:|
+| Precision | **81.91%** |
+| Recall | **87.04%** |
+| F1-Score | **84.40%** |
 
-Evaluation was performed on 800 test sentences using exact aspect-span matching.
+### ASC Performance
 
-### 8.2 ASC Performance
+Evaluation uses gold-standard review-aspect pairs.
 
 | Metric | Score |
-|---|---:|
-| Accuracy | 84.46% |
-| Macro F1-score | 76.91% |
+|:---|---:|
+| Accuracy | **84.46%** |
+| Macro F1-Score | **76.91%** |
 
-Evaluation was performed on 1,120 test examples using gold-standard aspect terms.
+### Sentiment-wise F1 Scores
 
-**Class-wise F1-score:**
-
-| Sentiment | F1-score |
-|---|---:|
+| Sentiment | F1-Score |
+|:---|---:|
 | Negative | 80.10% |
 | Neutral | 58.99% |
 | Positive | 91.65% |
 
-### 8.3 Integrated Pipeline Evaluation
+### Integrated Pipeline Performance
 
 | Metric | Score |
-|---|---:|
-| Sentiment Accuracy | 85.51% |
-| Sentiment Macro F1-score | 78.15% |
+|:---|---:|
+| Accuracy | **85.51%** |
+| Macro F1-Score | **78.15%** |
 
-These integrated sentiment metrics are calculated on 973 predicted aspects that exactly matched gold-standard aspect spans. They represent conditional sentiment performance and are not a complete joint ABSA score.
-
-ATE and ASC metrics use different evaluation setups and should not be interpreted as a direct ranking of the two models.
+The integrated evaluation was calculated on 973 exact-match predicted aspects. This is a conditional sentiment evaluation on successfully matched aspects, not a joint end-to-end ABSA score.
 
 ---
 
-## 9. Dashboard Features
+## ✦ 08. Dashboard Features
 
-AspectIQ provides an interactive Streamlit dashboard with four main sections.
+AspectIQ provides an interactive interface for analysing customer reviews.
 
-### 9.1 Dashboard
+**Key Features**
 
-- Introduction to AspectIQ.
-- Overview of the ABSA system.
-- Explanation of the ATE and ASC components.
-
-### 9.2 Review Analysis
-
-- Accepts an individual customer review.
-- Extracts aspect terms automatically.
-- Predicts sentiment for each extracted aspect.
-- Displays aspect-wise sentiment and confidence scores.
-- Presents sentiment distribution visually.
-
-### 9.3 Bulk Review Analysis
-
-- Supports CSV file uploads containing multiple reviews.
-- Processes multiple reviews through the integrated pipeline.
-- Displays aspect-level predictions.
-- Provides sentiment distribution and downloadable results.
-
-### 9.4 About the Model
-
-- Explains the system architecture.
-- Presents ATE and ASC evaluation metrics.
-- Displays class-wise performance and the ASC confusion matrix.
-- Shows integrated pipeline evaluation results.
+- Customer review input.
+- Automatic aspect term extraction.
+- Aspect-wise sentiment prediction.
+- Structured display of extracted aspects.
+- Positive, negative and neutral sentiment results.
+- Interactive presentation of customer feedback analysis.
 
 ---
 
-## 10. Project Structure
+## ✦ 09. Project Structure
+
 ```text
 AspectIQ/
 │
-├── .gitignore
 ├── .streamlit/
-│   └── config.toml
-│
 ├── app/
-│   ├── .gitignore
-│   ├── app.py
-│   └── pages/
-│
 ├── assets/
 ├── contracts/
-│
 ├── dataset/
-│   ├── processed/
-│   │   ├── ate_train.csv
-│   │   ├── ate_validation.csv
-│   │   ├── ate_test.csv
-│   │   ├── ate_train_tokenized.json
-│   │   ├── ate_validation_tokenized.json
-│   │   ├── ate_test_tokenized.json
-│   │   ├── ate_label_map.json
-│   │   ├── asc_train.csv
-│   │   ├── asc_validation.csv
-│   │   ├── asc_test.csv
-│   │   ├── asc_train_tokenized.json
-│   │   ├── asc_validation_tokenized.json
-│   │   └── asc_test_tokenized.json
-│   │
-│   ├── raw/
-│   ├── README.md
-│   └── sample_reviews.csv
-│
 ├── evaluation/
-│   └── results/
-│       └── integrated_evaluation.json
-│
 ├── models/
-│   ├── aspect_model/
-│   └── sentiment_model/
-│       └── sentiment.py
 │
 ├── notebooks/
+│   ├── 01_preprocessing.ipynb
+│   ├── 02_aspect_extraction.ipynb
 │   ├── 03_sentiment_classification.ipynb
 │   └── 04_evaluation.ipynb
 │
 ├── src/
-│   ├── preprocessing.py
-│   ├── aspect_extraction.py
-│   ├── absa_pipeline.py
-│   └── integration.py
-│
 ├── evaluation_integrated.py
 ├── requirements.txt
-├── README.md
-└── LICENSE
+├── LICENSE
+└── README.md
+```
 
-## 11. Installation and Execution
+---
 
-### Prerequisites
+## ✦ 10. Installation and Execution
 
-- Python 3.10 or later.
-- Git.
-- Internet connection for downloading the pretrained model checkpoints.
-
-### Step 1: Clone the repository
+### Step 1 — Clone the Repository
 
 ```bash
 git clone https://github.com/Rakesh20050/AspectIQ.git
 cd AspectIQ
 ```
 
-### Step 2: Create a virtual environment
+### Step 2 — Create a Virtual Environment
 
 ```bash
-python -m venv .venv
+python -m venv venv
 ```
 
-Activate the environment:
+Activate it:
 
-**Windows:**
+**Windows**
 
 ```bash
-.venv\Scripts\activate
+venv\Scripts\activate
 ```
 
-**Linux/macOS:**
+**Linux / macOS**
 
 ```bash
-source .venv/bin/activate
+source venv/bin/activate
 ```
 
-### Step 3: Install dependencies
+### Step 3 — Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 4: Run the Streamlit application
+### Step 4 — Launch the Dashboard
 
 ```bash
-streamlit run app/app.py
+streamlit run app/main.py
 ```
 
-The application will open in your default browser.
+Use the actual Streamlit entry-point path in the repository if it differs from `app/main.py`.
 
 ---
 
-## 12. Future Enhancements
+## ✦ 11. Future Enhancements
 
-Potential improvements for AspectIQ include:
-
-- Improving neutral sentiment classification.
-- Exploring additional transformer architectures.
-- Extending the system to more review domains.
-- Adding aspect-wise sentiment trend analysis.
-- Improving aspect extraction for implicit and context-dependent opinions.
-- Deploying the application as a publicly accessible web service.
+- Expansion to additional domains such as electronics, healthcare and travel.
+- Improved handling of neutral and conflicting sentiments.
+- Multilingual aspect-based sentiment analysis.
+- Real-time customer feedback analysis.
+- Advanced sentiment visualizations and trend tracking.
+- Deployment as a scalable web application.
 
 ---
 
-## 13. Team Contributions
+## ✦ 12. Conclusion
 
-AspectIQ was developed collaboratively, with different team members contributing to the major components:
+AspectIQ demonstrates the application of transformer-based Natural Language Processing to fine-grained sentiment analysis.
 
-| Responsibility | Contribution |
-|---|---|
-| Dataset and Preprocessing | Dataset preparation, annotation processing and tokenization. |
-| Aspect Term Extraction | ATE model development and inference implementation. |
-| Aspect Sentiment Classification | ASC model training, evaluation and inference. |
-| Pipeline Integration | Connecting ATE and ASC into a unified ABSA pipeline. |
-| Dashboard and Evaluation | Streamlit dashboard development, integrated evaluation and result presentation. |
+By combining Aspect Term Extraction and Aspect Sentiment Classification, the system moves beyond general review sentiment and identifies opinions associated with individual features.
+
+It provides a structured approach to understanding customer feedback and extracting more meaningful insights from natural language reviews.
 
 ---
 
-## 14. Conclusion
+### AspectIQ
 
-AspectIQ demonstrates how Aspect-Based Sentiment Analysis can provide more detailed insights into customer opinions than conventional document-level sentiment classification.
-
-By combining Aspect Term Extraction and Aspect Sentiment Classification, the system identifies individual aspects in customer reviews and determines the sentiment associated with each aspect.
-
-The integrated pipeline and interactive dashboard provide a practical approach to analysing customer feedback at the aspect level.
+**Beyond Sentiment. Understanding Every Aspect.**
