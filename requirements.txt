@@ -4,3 +4,6 @@ plotly
 torch
 transformers
 python-dotenv
+huggingface_hub
+seqeval
+numpy
