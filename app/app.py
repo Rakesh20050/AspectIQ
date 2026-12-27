@@ -3,6 +3,7 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 import sys
+import traceback
 from pathlib import Path
 
 
@@ -57,7 +58,8 @@ page = st.sidebar.radio(
         "Review Analysis",
         "Bulk Review Analysis",
         "About the Model"
-    ]
+    ],
+    key="aspectiq_main_nav_radio"
 )
 
 st.sidebar.divider()
@@ -279,15 +281,31 @@ elif page == "Bulk Review Analysis":
     st.divider()
 
     uploaded_file = st.file_uploader(
-        "Upload customer reviews CSV",
-        type=["csv"]
+        "Upload customer reviews CSV or PDF",
+        type=["csv", "pdf"]
     )
 
     if uploaded_file is not None:
 
         try:
 
-            df = pd.read_csv(uploaded_file)
+            ext = uploaded_file.name.lower().rsplit(".", 1)[-1]
+            df = None
+
+            if ext == "csv":
+                df = pd.read_csv(uploaded_file)
+            elif ext == "pdf":
+                from app.pdf_utils import extract_pdf_text, split_reviews_from_text
+                pdf_text = extract_pdf_text(uploaded_file)
+                reviews = split_reviews_from_text(pdf_text)
+                if not reviews:
+                    st.warning("No readable reviews found in this PDF.")
+                    st.stop()
+                st.info(f"Detected {len(reviews)} reviews in PDF")
+                df = pd.DataFrame({"review": reviews})
+            else:
+                st.error("Unsupported file type. Upload .csv or .pdf.")
+                st.stop()
 
             if "review" not in df.columns:
 
@@ -414,6 +432,7 @@ elif page == "Bulk Review Analysis":
 
         except Exception as e:
 
+            traceback.print_exc()
             st.error(
                 f"Bulk analysis failed: {e}"
             )
