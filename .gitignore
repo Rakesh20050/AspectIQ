@@ -1,3 +1,4 @@
+
 .venv/
 
 # Python cache files
@@ -16,3 +17,30 @@ __pycache__/
 
 # Experimental ATE data - keep local
 dataset/experimental/
+﻿# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Environment
+.env
+
+# Raw data (re-downloadable via download_raw_data)
+dataset/raw/*.xml
+
+# Model weights (use HF Hub, not Git)
+models/**/*.safetensors
+models/**/*.bin
+models/**/*.pt
+models/**/*.ckpt
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
