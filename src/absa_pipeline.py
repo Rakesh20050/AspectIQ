@@ -1,6 +1,6 @@
 
 from src.aspect_extraction import extract_aspects
-from src.sentiment import predict_sentiment
+from models.sentiment_model.sentiment import predict_sentiment
 
 
 def analyze_review(review: str) -> list[dict]:

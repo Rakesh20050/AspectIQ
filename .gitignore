@@ -4,7 +4,6 @@
 # Python cache files
 __pycache__/
 *.py[cod]
-
 # Streamlit secrets
 .streamlit/secrets.toml
 
@@ -43,5 +42,18 @@ models/**/*.ckpt
 .ipynb_checkpoints/
 
 # OS
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables and secrets
+.env
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Operating system file
 .DS_Store
 Thumbs.db
