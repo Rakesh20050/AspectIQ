@@ -4,7 +4,6 @@ plotly
 torch
 transformers
 python-dotenv
-<<<<<<< HEAD
 huggingface_hub
 seqeval
 numpy
