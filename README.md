@@ -266,12 +266,39 @@ AspectIQ provides an interactive interface for analysing customer reviews.
 
 **Key Features**
 
-- Customer review input.
-- Automatic aspect term extraction.
-- Aspect-wise sentiment prediction.
-- Structured display of extracted aspects.
-- Positive, negative and neutral sentiment results.
-- Interactive presentation of customer feedback analysis.
+### 8.1 Dashboard
+
+- Introduction to AspectIQ.
+- Overview of the ABSA system.
+- Explanation of the ATE and ASC components.
+- Accepts customer review input.
+- Extracts aspect terms automatically.
+- Predicts sentiment for each aspect.
+- Displays structured aspect-wise results.
+- Presents positive, negative, and neutral sentiment results interactively.
+
+### 8.2 Review Analysis
+
+- Accepts an individual customer review.
+- Extracts aspect terms automatically.
+- Predicts sentiment for each extracted aspect.
+- Displays aspect-wise sentiment and confidence scores.
+- Presents sentiment distribution visually.
+
+### 8.3 Bulk Review Analysis
+
+- Supports CSV file uploads containing multiple reviews.
+- Supports text-based PDF uploads with heuristic review splitting; scanned PDFs are not OCR-supported.
+- Processes multiple reviews through the integrated pipeline.
+- Displays aspect-level predictions.
+- Provides sentiment distribution and downloadable results.
+
+### 8.4 About the Model
+
+- Explains the system architecture.
+- Presents ATE and ASC evaluation metrics.
+- Displays class-wise performance and the ASC confusion matrix.
+- Shows integrated pipeline evaluation results.
 
 ---
 
@@ -282,6 +309,15 @@ AspectIQ/
 │
 ├── .streamlit/
 ├── app/
+│   ├── .gitignore
+│   ├── __init__.py
+│   ├── app.py
+│   ├── about_model.py
+│   ├── bulk_analysis.py
+│   ├── pdf_utils.py
+│   ├── ui_theme.py
+│   └── pages/
+│
 ├── assets/
 ├── contracts/
 ├── dataset/
