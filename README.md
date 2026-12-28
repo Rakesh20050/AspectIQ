@@ -335,6 +335,7 @@ AspectIQ provides an interactive Streamlit dashboard with four main sections.
 ### 9.3 Bulk Review Analysis
 
 - Supports CSV file uploads containing multiple reviews.
+- Supports text-based PDF uploads with heuristic review splitting; scanned PDFs are not OCR-supported.
 - Processes multiple reviews through the integrated pipeline.
 - Displays aspect-level predictions.
 - Provides sentiment distribution and downloadable results.
@@ -358,7 +359,12 @@ AspectIQ/
 │
 ├── app/
 │   ├── .gitignore
+│   ├── __init__.py
 │   ├── app.py
+│   ├── about_model.py
+│   ├── bulk_analysis.py
+│   ├── pdf_utils.py
+│   ├── ui_theme.py
 │   └── pages/
 │
 ├── assets/
