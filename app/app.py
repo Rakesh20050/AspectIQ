@@ -165,7 +165,22 @@ if page == "Dashboard":
         in_col, art_col = st.columns([3.0, 1.0], gap="medium")
 
         with in_col:
-            render_html(f'<div class="aiq-input-tab-pill">{ICONS["doc"]} <span>Text Input</span></div>')
+            render_html(
+                '<div class="aiq-input-tabs" role="tablist" aria-label="Review input mode">'
+                '<div class="aiq-input-tab-pill aiq-input-tab-pill--active" '
+                'role="tab" aria-selected="true">'
+                f'{ICONS["keyboard"]}<span>Text Input</span>'
+                '</div>'
+                '<button class="aiq-input-tab-pill aiq-input-tab-pill--voice" '
+                'type="button" role="tab" aria-selected="false" disabled aria-disabled="true" '
+                'title="Voice input integration is being connected.">'
+                # st.html strips inline SVG, so the microphone is drawn with CSS.
+                '<span class="aiq-mic-icon" aria-hidden="true"><span></span></span>'
+                '<span>Voice Input</span>'
+                '</button>'
+                '</div>'
+            )
+            # Voice is an inert placeholder; teammate integration can populate this key before render.
             review = st.text_area(
                 "Enter customer review",
                 value=st.session_state.get("aiq_last_single_review", ""),

@@ -267,6 +267,7 @@ HEADER_AI_NODES_SVG = (
 
 ICONS = {
     "doc": '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>',
+    "keyboard": '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M8 16h8"/></svg>',
     "target": '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
     "smile": '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>',
     "frown": '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>',
@@ -1601,17 +1602,112 @@ div[data-testid="stVerticalBlockBorderWrapper"]:has(.aiq-panel-soft) {{
 .aiq-section-icon.indigo::before {{ content: "\\25C6"; }}
 .aiq-section-icon.amber::before {{ content: "\\2605"; }}
 
-.aiq-input-tab-pill::before {{
-  content: "T";
-  display: inline-grid;
-  place-items: center;
-  width: 15px;
-  height: 15px;
-  border: 1px solid currentColor;
-  border-radius: 4px;
-  font-size: 0.62rem;
-  font-weight: 800;
-  line-height: 1;
+.aiq-input-tabs {{
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.58rem;
+}}
+
+.aiq-input-tabs .aiq-input-tab-pill {{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  max-width: 100%;
+  min-height: 2.35rem;
+  margin: 0;
+  padding: 0.45rem 0.78rem;
+  border: 1px solid rgba(20, 121, 248, 0.3);
+  border-radius: 10px;
+  background: rgba(235, 243, 255, 0.88);
+  color: #1555A2;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}}
+
+.aiq-input-tabs .aiq-input-tab-pill svg {{
+  flex: 0 0 auto;
+}}
+
+.aiq-mic-icon {{
+  position: relative;
+  display: inline-block;
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  color: inherit;
+}}
+
+.aiq-mic-icon::before,
+.aiq-mic-icon::after {{
+  position: absolute;
+  box-sizing: border-box;
+  content: "";
+}}
+
+.aiq-mic-icon::before {{
+  top: 1px;
+  left: 5px;
+  width: 7px;
+  height: 10px;
+  border: 1.7px solid currentColor;
+  border-radius: 5px;
+}}
+
+.aiq-mic-icon::after {{
+  top: 5px;
+  left: 3px;
+  width: 11px;
+  height: 6px;
+  border: 1.7px solid currentColor;
+  border-top: 0;
+  border-radius: 0 0 7px 7px;
+}}
+
+.aiq-mic-icon span {{
+  position: absolute;
+  top: 11px;
+  left: 7.5px;
+  width: 1.7px;
+  height: 3px;
+  border-radius: 1px;
+  background: currentColor;
+}}
+
+.aiq-mic-icon span::after {{
+  position: absolute;
+  bottom: -1px;
+  left: -3px;
+  width: 8px;
+  height: 1.7px;
+  border-radius: 1px;
+  background: currentColor;
+  content: "";
+}}
+
+.aiq-input-tabs .aiq-input-tab-pill--active,
+.aiq-input-tabs .aiq-input-tab-pill--voice {{
+  border-color: rgba(20, 121, 248, 0.62);
+  background: linear-gradient(135deg, rgba(20, 121, 248, 0.16), rgba(32, 200, 245, 0.13));
+  color: #0B4BAF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 3px 9px rgba(20, 121, 248, 0.08);
+  opacity: 1;
+}}
+
+.aiq-input-tabs .aiq-input-tab-pill--voice {{
+  cursor: not-allowed;
+}}
+
+.aiq-input-tabs .aiq-input-tab-pill--active:hover,
+.aiq-input-tabs .aiq-input-tab-pill--voice:hover {{
+  border-color: rgba(32, 200, 245, 0.68);
+  background: linear-gradient(135deg, rgba(20, 121, 248, 0.11), rgba(32, 200, 245, 0.17));
+  box-shadow: 0 4px 12px rgba(20, 121, 248, 0.12);
 }}
 
 .aiq-upload-banner::before {{
@@ -2247,6 +2343,14 @@ section[data-testid="stSidebar"] button:focus-visible {{
   }}
   .aiq-hero-copy {{
     margin-bottom: 0.58rem;
+  }}
+  .aiq-input-tabs {{
+    gap: 0.38rem;
+  }}
+  .aiq-input-tabs .aiq-input-tab-pill {{
+    min-height: 2.2rem;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.72rem;
   }}
 }}
 </style>"""
