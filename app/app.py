@@ -58,6 +58,261 @@ page = render_sidebar(nav_key="aspectiq_main_nav_radio")
 
 PLOTLY_CONFIG = {"displayModeBar": False, "responsive": True}
 
+_INPUT_TABS_HTML = (
+    '<div class="aiq-input-tabs" role="tablist" aria-label="Review input mode">'
+    '<button class="aiq-input-tab-pill aiq-input-tab-pill--active" '
+    'type="button" role="tab" aria-selected="true" data-aiq-tab="text">'
+    f'{ICONS["keyboard"]}<span>Text Input</span>'
+    '</button>'
+    '<button class="aiq-input-tab-pill aiq-input-tab-pill--voice" '
+    'type="button" role="tab" aria-selected="false" data-aiq-tab="voice" '
+    'title="Click to start live voice input; click again to stop.">'
+    '<span class="aiq-mic-icon" aria-hidden="true"><span></span></span>'
+    '<span>Voice Input</span>'
+    '</button>'
+    '<span class="aiq-voice-status" aria-live="polite" data-aiq-voice-status></span>'
+    '</div>'
+)
+
+_INPUT_TABS_JS = """
+export default function(component) {
+  const { parentElement } = component;
+  const textBtn = parentElement.querySelector('[data-aiq-tab="text"]');
+  const voiceBtn = parentElement.querySelector('[data-aiq-tab="voice"]');
+  const statusEl = parentElement.querySelector('[data-aiq-voice-status]');
+  if (!textBtn || !voiceBtn) return;
+
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const nativeValueSetter = Object.getOwnPropertyDescriptor(
+    window.HTMLTextAreaElement.prototype,
+    "value"
+  ).set;
+
+  let recognition = null;
+  let isListening = false;
+  let manualStop = false;
+  let receivedSpeech = false;
+  let baseText = "";
+  let latestCombined = "";
+  let errorMessage = "";
+  let focusTimer = null;
+
+  const findTextarea = () =>
+    document.querySelector('[class*="st-key-aiq_white_dash_input"] textarea') ||
+    document.querySelector('textarea[aria-label="Enter customer review"]');
+
+  const setStatus = (message, kind = "") => {
+    if (!statusEl) return;
+    statusEl.textContent = message;
+    statusEl.classList.toggle("is-listening", kind === "listening");
+    statusEl.classList.toggle("is-error", kind === "error");
+  };
+
+  const setActiveMode = (mode, listening = false) => {
+    const isText = mode === "text";
+    textBtn.classList.toggle("aiq-input-tab-pill--active", isText);
+    textBtn.setAttribute("aria-selected", String(isText));
+    voiceBtn.classList.toggle("aiq-input-tab-pill--active", !isText);
+    voiceBtn.setAttribute("aria-selected", String(!isText));
+    voiceBtn.classList.toggle("aiq-input-tab-pill--listening", !isText && listening);
+  };
+
+  const setTextareaValue = (textarea, value) => {
+    if (!textarea) return;
+    nativeValueSetter.call(textarea, value);
+    textarea.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+
+  const focusTextareaAtEnd = (textarea) => {
+    if (!textarea) return;
+    textarea.focus({ preventScroll: true });
+    try {
+      const len = textarea.value.length;
+      textarea.setSelectionRange(len, len);
+    } catch (_) {}
+  };
+
+  const commitTextareaValue = (textarea, value, refocus = true) => {
+    if (!textarea) return;
+    setTextareaValue(textarea, value);
+    textarea.dispatchEvent(new Event("change", { bubbles: true }));
+    textarea.blur();
+    if (refocus) {
+      window.setTimeout(() => focusTextareaAtEnd(textarea), 0);
+    }
+  };
+
+  const stopVoice = (shouldAbort = false) => {
+    if (!recognition) return;
+    manualStop = true;
+    try {
+      if (shouldAbort) {
+        recognition.abort();
+      } else {
+        recognition.stop();
+      }
+    } catch (_) {}
+  };
+
+  const startVoice = () => {
+    if (!SpeechRecognition) {
+      setActiveMode("text", false);
+      setStatus("Live voice input requires Chrome or Edge.", "error");
+      return;
+    }
+
+    const textarea = findTextarea();
+    baseText = textarea ? textarea.value.trimEnd() : "";
+    latestCombined = baseText;
+    receivedSpeech = false;
+    manualStop = false;
+    errorMessage = "";
+
+    const rec = new SpeechRecognition();
+    rec.lang = document.documentElement.lang || "en-US";
+    rec.continuous = false;
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+
+    rec.onstart = () => {
+      isListening = true;
+      setActiveMode("voice", true);
+      setStatus("Listening...", "listening");
+    };
+
+    rec.onresult = (event) => {
+      let finalPart = "";
+      let interimPart = "";
+      for (let i = 0; i < event.results.length; i += 1) {
+        const chunk = event.results[i][0].transcript;
+        if (event.results[i].isFinal) {
+          finalPart += chunk;
+        } else {
+          interimPart += chunk;
+        }
+      }
+      const spoken = (finalPart + interimPart).trimStart();
+      if (spoken) {
+        receivedSpeech = true;
+      }
+      const combined = baseText
+        ? (spoken ? `${baseText} ${spoken}` : baseText)
+        : spoken;
+      latestCombined = combined;
+      setTextareaValue(findTextarea(), combined);
+    };
+
+    rec.onerror = (event) => {
+      if (event.error === "aborted" && manualStop) return;
+      if (event.error === "no-speech") {
+        errorMessage = "No speech detected.";
+      } else if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+        errorMessage = "Microphone permission denied.";
+      } else {
+        errorMessage = `Voice error: ${event.error}`;
+      }
+    };
+
+    rec.onend = () => {
+      recognition = null;
+      isListening = false;
+      setActiveMode("text", false);
+      if (errorMessage) {
+        setStatus(errorMessage, "error");
+        errorMessage = "";
+      } else {
+        setStatus("");
+      }
+      const activeTextarea = findTextarea();
+      if (receivedSpeech) {
+        commitTextareaValue(activeTextarea, latestCombined, true);
+      } else {
+        focusTextareaAtEnd(activeTextarea);
+      }
+    };
+
+    recognition = rec;
+    try {
+      rec.start();
+    } catch (_) {
+      recognition = null;
+      isListening = false;
+      setActiveMode("text", false);
+      setStatus("Unable to start voice input.", "error");
+    }
+  };
+
+  textBtn.onclick = () => {
+    errorMessage = "";
+    if (isListening || recognition) {
+      stopVoice(false);
+    } else {
+      setActiveMode("text", false);
+      setStatus("");
+      focusTextareaAtEnd(findTextarea());
+    }
+  };
+
+  voiceBtn.onclick = () => {
+    if (isListening || recognition) {
+      stopVoice(false);
+    } else {
+      startVoice();
+    }
+  };
+
+  const handleAnalyzePointerDown = (event) => {
+    if (!isListening && !recognition) return;
+    const target = event.target;
+    if (target && target.closest && target.closest('[class*="st-key-aiq_analyze_single_btn"]')) {
+      stopVoice(false);
+      if (receivedSpeech) {
+        commitTextareaValue(findTextarea(), latestCombined, false);
+      }
+    }
+  };
+  document.addEventListener("pointerdown", handleAnalyzePointerDown, true);
+
+  // Focus the textarea on initial mount so the blinking cursor is visible right away.
+  let attempts = 0;
+  const focusWhenReady = () => {
+    const textarea = findTextarea();
+    if (textarea) {
+      if (document.activeElement === document.body || document.activeElement === null) {
+        focusTextareaAtEnd(textarea);
+      }
+      return;
+    }
+    if (attempts < 10) {
+      attempts += 1;
+      focusTimer = window.setTimeout(focusWhenReady, 40);
+    }
+  };
+  focusWhenReady();
+
+  return () => {
+    if (focusTimer !== null) {
+      window.clearTimeout(focusTimer);
+    }
+    document.removeEventListener("pointerdown", handleAnalyzePointerDown, true);
+    if (recognition) {
+      manualStop = true;
+      try {
+        recognition.abort();
+      } catch (_) {}
+      recognition = null;
+    }
+  };
+}
+"""
+
+_input_tabs_component = st.components.v2.component(
+    "aiq_review_input_tabs",
+    html=_INPUT_TABS_HTML,
+    js=_INPUT_TABS_JS,
+    isolate_styles=False,
+)
+
 AI_ROBOT_HEAD_HTML = (
     '<div class="aiq-robot-stage" aria-hidden="true">'
     '<div class="aiq-robot-aura"></div>'
@@ -165,22 +420,7 @@ if page == "Dashboard":
         in_col, art_col = st.columns([3.0, 1.0], gap="medium")
 
         with in_col:
-            render_html(
-                '<div class="aiq-input-tabs" role="tablist" aria-label="Review input mode">'
-                '<div class="aiq-input-tab-pill aiq-input-tab-pill--active" '
-                'role="tab" aria-selected="true">'
-                f'{ICONS["keyboard"]}<span>Text Input</span>'
-                '</div>'
-                '<button class="aiq-input-tab-pill aiq-input-tab-pill--voice" '
-                'type="button" role="tab" aria-selected="false" disabled aria-disabled="true" '
-                'title="Voice input integration is being connected.">'
-                # st.html strips inline SVG, so the microphone is drawn with CSS.
-                '<span class="aiq-mic-icon" aria-hidden="true"><span></span></span>'
-                '<span>Voice Input</span>'
-                '</button>'
-                '</div>'
-            )
-            # Voice is an inert placeholder; teammate integration can populate this key before render.
+            _input_tabs_component(key="aiq_review_input_tabs_widget")
             review = st.text_area(
                 "Enter customer review",
                 value=st.session_state.get("aiq_last_single_review", ""),

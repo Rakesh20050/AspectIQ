@@ -787,6 +787,7 @@ div[data-testid="stVerticalBlockBorderWrapper"]:has(.aiq-panel-soft) {{
 [class*="st-key-aiq_white_"] input[type="text"] {{
   background: #FFFFFF !important;
   color: #0F172A !important;
+  caret-color: #071638 !important;
   border: 1.5px solid #CBD5E1 !important;
   border-radius: 10px !important;
   font-size: 0.92rem !important;
@@ -1628,6 +1629,8 @@ div[data-testid="stVerticalBlockBorderWrapper"]:has(.aiq-panel-soft) {{
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
 }}
 
 .aiq-input-tabs .aiq-input-tab-pill svg {{
@@ -1690,24 +1693,64 @@ div[data-testid="stVerticalBlockBorderWrapper"]:has(.aiq-panel-soft) {{
   content: "";
 }}
 
-.aiq-input-tabs .aiq-input-tab-pill--active,
-.aiq-input-tabs .aiq-input-tab-pill--voice {{
-  border-color: rgba(20, 121, 248, 0.62);
-  background: linear-gradient(135deg, rgba(20, 121, 248, 0.16), rgba(32, 200, 245, 0.13));
-  color: #0B4BAF;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 3px 9px rgba(20, 121, 248, 0.08);
+.aiq-input-tabs .aiq-input-tab-pill:hover {{
+  border-color: rgba(32, 200, 245, 0.68);
+  background: linear-gradient(135deg, rgba(20, 121, 248, 0.14), rgba(32, 200, 245, 0.18));
+  box-shadow: 0 4px 12px rgba(20, 121, 248, 0.12);
+}}
+
+.aiq-input-tabs .aiq-input-tab-pill--active {{
+  border-color: #071638;
+  background: linear-gradient(135deg, #071638 0%, #0E2D6B 100%);
+  color: #FFFFFF;
+  box-shadow: 0 5px 14px rgba(7, 22, 56, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   opacity: 1;
 }}
 
-.aiq-input-tabs .aiq-input-tab-pill--voice {{
-  cursor: not-allowed;
+.aiq-input-tabs .aiq-input-tab-pill--active:hover {{
+  border-color: #0B2252;
+  background: linear-gradient(135deg, #0B2252 0%, #133A85 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(7, 22, 56, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }}
 
-.aiq-input-tabs .aiq-input-tab-pill--active:hover,
-.aiq-input-tabs .aiq-input-tab-pill--voice:hover {{
-  border-color: rgba(32, 200, 245, 0.68);
-  background: linear-gradient(135deg, rgba(20, 121, 248, 0.11), rgba(32, 200, 245, 0.17));
-  box-shadow: 0 4px 12px rgba(20, 121, 248, 0.12);
+.aiq-input-tabs .aiq-input-tab-pill--listening {{
+  border-color: #20C8F5;
+  box-shadow: 0 0 0 3px rgba(32, 200, 245, 0.24), 0 5px 14px rgba(7, 22, 56, 0.32);
+}}
+
+.aiq-voice-status {{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  margin-left: 0.15rem;
+  color: #1555A2;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.2;
+}}
+
+.aiq-voice-status:empty {{
+  display: none;
+}}
+
+.aiq-voice-status.is-listening::before {{
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #DC2626;
+  animation: aiq-voice-pulse 1.2s ease-out infinite;
+}}
+
+.aiq-voice-status.is-error {{
+  color: #B91C1C;
+}}
+
+@keyframes aiq-voice-pulse {{
+  0% {{ box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }}
+  70% {{ box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }}
+  100% {{ box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }}
 }}
 
 .aiq-upload-banner::before {{
